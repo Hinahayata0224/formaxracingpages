@@ -1,6 +1,6 @@
 /**
  * 赛场动态渲染：读 data/race-days.json，按「比赛日 × 两辆车」渲染横向叠卡
- * 数据由 tools/sync-wechat.mjs 生成/更新
+ * 数据由 tools/sync-race.mjs 生成/更新
  */
 (function () {
     'use strict';
@@ -92,9 +92,27 @@
                 return resp.json();
             })
             .then(function (data) {
-                cache = Array.isArray(data.days) ? data.days.slice().sort(function (a, b) {
-                    return String(b.date).localeCompare(String(a.date));
-                }) : [];
+                var days = Array.isArray(data.days) ? data.days.slice() : [];
+
+                // 年度兜底：同步脚本正常只会写最新年度，但 JSON 万一混进旧年度，
+                // 这里也只渲染最大年份的比赛日，绝不把两个年度叠在一起。
+                var maxYear = '';
+                days.forEach(function (d) {
+                    var y = String((d && d.date) || '').slice(0, 4);
+                    if (/^\d{4}$/.test(y) && y > maxYear) maxYear = y;
+                });
+                if (maxYear) {
+                    days = days.filter(function (d) {
+                        return String((d && d.date) || '').slice(0, 4) === maxYear;
+                    });
+                }
+
+                days.sort(function (a, b) {
+                    var byDate = String((b && b.date) || '').localeCompare(String((a && a.date) || ''));
+                    return byDate !== 0 ? byDate : (Number(b && b.day) || 0) - (Number(a && a.day) || 0);
+                });
+
+                cache = days;
                 render(cache);
             })
             .catch(function (err) {

@@ -332,6 +332,8 @@
             "ratedEnergy": "额定电量"
         },
         "AF24": {
+            "pageTitle": "A-Future24 赛车详情 - Formax方程式赛车队",
+            "pageDescription": "华南理工大学Formax方程式赛车队-无人车介绍",
             "name": "A-Future24 技术规格",
             "imageAlt": "AF24大图",
             "cameraModel": "Zed双目",
@@ -353,6 +355,8 @@
             ]
         },
         "AF25": {
+            "pageTitle": "A-Future25 赛车详情 - Formax方程式赛车队",
+            "pageDescription": "华南理工大学Formax方程式赛车队-无人车介绍",
             "name": "A-Future25 技术规格",
             "imageAlt": "AF25大图",
             "cameraModel": "SUA630C三目",
@@ -384,6 +388,8 @@
             ]
         },
         "EF24": {
+            "pageTitle": "E-Future24 赛车详情 - Formax方程式赛车队",
+            "pageDescription": "华南理工大学Formax方程式赛车队-电车介绍",
             "name": "E-Future24 技术规格",
             "imageAlt": "EF24大图",
             "innovations": [
@@ -404,6 +410,8 @@
             ]
         },
         "EF25": {
+            "pageTitle": "E-Future25 赛车详情 - Formax方程式赛车队",
+            "pageDescription": "华南理工大学Formax方程式赛车队-电车介绍",
             "name": "E-Future25 技术规格",
             "imageAlt": "EF25大图",
             "innovations": [
@@ -424,6 +432,8 @@
             ]
         },
         "EF26": {
+            "pageTitle": "E-Future26 赛车详情 - Formax方程式赛车队",
+            "pageDescription": "华南理工大学Formax方程式赛车队-2026赛季电车介绍",
             "name": "E-Future26 技术规格",
             "imageAlt": "EF26大图",
             "innovations": [
@@ -442,6 +452,8 @@
             ]
         },
         "AF26": {
+            "pageTitle": "A-Future26 赛车详情 - Formax方程式赛车队",
+            "pageDescription": "华南理工大学Formax方程式赛车队-2026赛季无人车介绍",
             "name": "A-Future26 技术规格",
             "imageAlt": "AF26大图",
             "innovations": [

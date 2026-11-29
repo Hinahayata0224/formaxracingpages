@@ -45,13 +45,19 @@
 
         return '<div class="sponsors-level ' + esc(cls) + '">' +
             '<h3>' + esc(title) + '</h3>' +
-            '<div class="sponsors-container" data-reveal-stagger>' + items + '</div>' +
+            /* 不要在这里加 data-reveal-stagger：外层挂载点 #sponsorsList 已带该属性，
+               异步插入的嵌套容器不会被 IntersectionObserver 观察到，会永久 opacity: 0 */
+            '<div class="sponsors-container">' + items + '</div>' +
             '</div>';
     }
 
     function render() {
         if (!cache) return;
         mount.innerHTML = cache.tiers.map(renderTier).join('');
+        /* 渲染完成后再交给 effects.js 接管一次（MutationObserver 已兜底，这里是显式防呆） */
+        if (window.FormaxEffects && typeof window.FormaxEffects.observeReveal === 'function') {
+            window.FormaxEffects.observeReveal(mount);
+        }
     }
 
     fetch('data/sponsors.json', { cache: 'no-cache' })

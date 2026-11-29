@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "source": "3561905531105263626",
   "days": [
     {
@@ -8,20 +8,22 @@
       "ev": {
         "title": "FSEC DAY 4丨答辩决赛·制动测试·八字绕环",
         "short": "答辩决赛·制动测试·八字绕环",
+        "title_en": "Design Final, Brake Test & Figure-Eight",
         "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/w2g5UjUJzpO8UtalcmPEYeSQFggrFibGrYicJM3fCLkkP75fkZmYngSoNgibPUqkKk4W9HbuMMpSKGUfAJXbn89TzTMVr4IicZCN4o9ic93qNYCY/640",
+        "local": "image/race/day4-ev.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119507&idx=2&sn=77270d7e25656f668880be604a2f51c6&chksm=80d06035b7a7e92312914f30ad5829e49b8f0355e9c1c6437a4467d91b379536c2f4a457cf2b",
         "key": "2652119507:2",
-        "date": "2026-11-21",
-        "local": "image/race/day4-ev.webp"
+        "date": "2026-11-21"
       },
       "av": {
         "title": "FSAC DAY 4丨制动测试·直线加速",
         "short": "制动测试·直线加速",
+        "title_en": "Brake Test & Acceleration",
         "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/w2g5UjUJzpPlJFXIRjIscmibJwaME6GVAO9EdiajUxJdfgvNcTdT1Yy68UqGevKgYN2yqIQGGvbCic2u27KK8UKdH3wCRSKRYHFpgGzcu9mVWg/640",
+        "local": "image/race/day4-av.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119507&idx=1&sn=2fc500aed2b18a8d88a31213ab8d6cd7&chksm=80d06035b7a7e9231926f8fa6e1b66d80499cba7812a470373b006a61f9c656f8b929297c035",
         "key": "2652119507:1",
-        "date": "2026-11-21",
-        "local": "image/race/day4-av.webp"
+        "date": "2026-11-21"
       }
     },
     {
@@ -30,20 +32,22 @@
       "ev": {
         "title": "FSEC DAY 3丨逐项核验，整装待发",
         "short": "逐项核验，整装待发",
+        "title_en": "Item-by-Item Checks, Ready to Race",
         "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/w2g5UjUJzpPrUkibsfCLowNf0PJ2Nk7ElhgvzIdRRuEMmJg9rmPArU2tcDfcTdffBrSYog65wQyoyTia8mPnib0K3XQBibmqzoYibb1PjDxmMEW4/640",
+        "local": "image/race/day3-ev.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119449&idx=1&sn=76218c020a96679c112dbd3bae77e809&chksm=80d0607fb7a7e9699f4dd3e9c6806ed0116a957fc20dcae1b43b7159165a1266e26fd43699cb",
         "key": "2652119449:1",
-        "date": "2026-11-20",
-        "local": "image/race/day3-ev.webp"
+        "date": "2026-11-20"
       },
       "av": {
         "title": "FSAC DAY 3丨逐项核验，蓄能竞速",
         "short": "逐项核验，蓄能竞速",
+        "title_en": "Item-by-Item Checks, Charged Up to Race",
         "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/w2g5UjUJzpNcrnOiaL4zq61SwwhLgSYWicpbyoIlP1BVv2SJiajZq3zxCXoPwYvQicGqk3MUu2zJojAGh0sMhiaiayS3IllDKBOx0gJl9ibpmiaJUS4/640",
+        "local": "image/race/day3-av.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119449&idx=2&sn=2463ae6d0dbde3b26bba4f17c15b239c&chksm=80d0607fb7a7e96944aeb6ca255671c31475a5d8c713f70f40ec34c3bbe2debd3d1c6d7bb8ae",
         "key": "2652119449:2",
-        "date": "2026-11-20",
-        "local": "image/race/day3-av.webp"
+        "date": "2026-11-20"
       }
     },
     {
@@ -52,20 +56,22 @@
       "ev": {
         "title": "FSEC DAY 2丨开幕式·箱检·机械检·成本商业答辩",
         "short": "开幕式·箱检·机械检·成本商业答辩",
+        "title_en": "Opening Ceremony, Inspections & Cost Presentation",
         "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/w2g5UjUJzpN5iaceBe4ibTrcibZuxC78aCYL1ucZQUYl1sghBrOb3IDCjZXlUs2U7RoZ2u7ib4oib1OFKqibB0SooXS8ksVscOaxajlicdLZKDvwDc/640",
+        "local": "image/race/day2-ev.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119364&idx=1&sn=9398c971b486b3675d0303c1a69dee9c&chksm=80d060a2b7a7e9b4cd7bce4df951ba53d22745e3db0337c4554283ade55191e23e4f5f0f11d6",
         "key": "2652119364:1",
-        "date": "2026-11-19",
-        "local": "image/race/day2-ev.webp"
+        "date": "2026-11-19"
       },
       "av": {
         "title": "FSAC DAY 2丨开幕式·设计答辩·机械检·电气检查",
         "short": "开幕式·设计答辩·机械检·电气检查",
+        "title_en": "Opening Ceremony, Design & Electrical Checks",
         "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/w2g5UjUJzpOARHme9x9gClDfQucImolJ3tHKlJDtSbXoL6EoYnq5VsM9chYmBYfIpz9KzG8iaVmyscJgeFbCTIj0uH6PITb4nf7RdPgVjWzI/640",
+        "local": "image/race/day2-av.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119364&idx=2&sn=79525f5d6c0f7c16fc3a97237203cbd9&chksm=80d060a2b7a7e9b4d2062a71852eb5dcebfa650e2336c2f1b102bfb881711488213e54b8452d",
         "key": "2652119364:2",
-        "date": "2026-11-19",
-        "local": "image/race/day2-av.webp"
+        "date": "2026-11-19"
       }
     },
     {
@@ -74,148 +80,22 @@
       "ev": {
         "title": "FSEC DAY 1丨车手逃生",
         "short": "车手逃生",
+        "title_en": "Driver Egress Test",
         "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/w2g5UjUJzpP6ibfA612ZEF8pfWaHiajJUCYBfTAyh70HGmR3icOJGusgPJfcYKAYFrXOfk9IfdtEEbY4uuDGWsPrK4icibuE7oicWmBmQI2YvCm3U/640",
+        "local": "image/race/day1-ev.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119051&idx=1&sn=141cdd51cf9b8690af060fedb6ab1361&chksm=80d061edb7a7e8fbe78c97c53723d352d847e61f73a07b65593ccfc6e302ed70e3a04fa59d5d",
         "key": "2652119051:1",
-        "date": "2026-11-18",
-        "local": "image/race/day1-ev.webp"
+        "date": "2026-11-18"
       },
       "av": {
         "title": "FSAC DAY 1丨车手逃生&电池箱检查",
         "short": "车手逃生&电池箱检查",
+        "title_en": "Driver Egress & Battery Box Check",
         "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/w2g5UjUJzpNS8OcE85hO8FaNVcfic1qibbjibhoPicVkibpm14agbw5b2Cs55O3xE1D2I2q2ogW3guxkxUxAUPkyrFYFFn5KsselKQsFibPKo6a2w/640",
+        "local": "image/race/day1-av.webp",
         "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119051&idx=2&sn=05b020784a764794f144701abae6e7e5&chksm=80d061edb7a7e8fb358a2a0dcb3b22b0debf8767de6737c2a2f43168f7610a88fb63d300f31b",
         "key": "2652119051:2",
-        "date": "2026-11-18",
-        "local": "image/race/day1-av.webp"
-      }
-    },
-    {
-      "date": "2025-11-24",
-      "day": 6,
-      "ev": {
-        "title": "FSEC DAY 6丨耐久·颁奖",
-        "short": "耐久·颁奖",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gWOWbCPOCsqDwWgovW0mTOMXGZNsFWNtmseBKtnrZVyfFUeogN7kEPGDibPmFX1XDIpu4MAk5SGCcA/0?wx_fmt=jpeg",
-        "local": "image/race/day6-ev.webp",
-        "url": "https://mp.weixin.qq.com/s/zOqkBKN1-6dtPDyFEtrXpg"
-      },
-      "av": {
-        "title": "FSAC DAY 6丨直线加速·高速循迹·颁奖典礼",
-        "short": "直线加速·高速循迹·颁奖典礼",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gWOWbCPOCsqDwWgovW0mTOMPCIJ28zk5PysIGkCj0a5SyqyY0iamSvt4tyt309PVicxlG1oPCX5LpXQ/0?wx_fmt=jpeg",
-        "local": "image/race/day6-av.webp",
-        "url": "https://mp.weixin.qq.com/s/mr-M6I6TgZS1VbpQ62-V9A"
-      }
-    },
-    {
-      "date": "2025-11-23",
-      "day": 5,
-      "ev": {
-        "title": "FSEC DAY 5丨直线加速·高避",
-        "short": "直线加速·高避",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gXr1mZaIH4SNZGemVHwLUHPN5MYBoJlExiaNLnHm5Ax1Za2qwQO0ZS9yCz3kAdGsMzB5K2eZtB1qiaQ/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115587&idx=2&sn=80c547c7bd48677aa39f63f94038e355&chksm=80d05365b7a7da73a22117c7288f60775ef9222a5628488b2c612be8c6b7ed87f34687cf0738",
-        "key": "2652115587:2",
-        "date": "2025-11-23",
-        "local": "image/race/day5-ev.webp"
-      },
-      "av": {
-        "title": "FSAC DAY 5丨操控性测试·无人八字·颁奖典礼",
-        "short": "操控性测试·无人八字·颁奖典礼",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gX7iaql5cWmmQFZ2Qtz74hiaPTRibZtmibP3Yl7mL7SHEKRMdjo4icKicJ2N8Glubb83gQOF524zmV1pE3w/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115587&idx=1&sn=9575eb756d45d9a64d5fc3580a0b5369&chksm=80d05365b7a7da733ddf7734a3d7c6f31c57148944aa63fbb4693f12e5ae9701491395f6e8f7",
-        "key": "2652115587:1",
-        "date": "2025-11-23",
-        "local": "image/race/day5-av.webp"
-      }
-    },
-    {
-      "date": "2025-11-22",
-      "day": 4,
-      "ev": {
-        "title": "FSEC DAY 4丨答辩·制动测试·跑动",
-        "short": "答辩·制动测试·跑动",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gXKqmKib91ulJER2GZ1XRpdPVnCffyibSDAuyoXsl5iaILplicC5ypyr0wlek6LeF2xniaOqe8kZaT1uAw/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115548&idx=2&sn=01b9160e1376c6c97d206ce6166ce27a&chksm=80d053bab7a7daac19e417e8e16f054f6fb92e2edd7f7e0b9912311fbf1776c3bce92b18d4f2",
-        "key": "2652115548:2",
-        "date": "2025-11-22",
-        "local": "image/race/day4-ev.webp"
-      },
-      "av": {
-        "title": "FSAC DAY 4丨淋雨检·过关完成",
-        "short": "淋雨检·过关完成",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gXKqmKib91ulJER2GZ1XRpdPssuLaiauIY7DtpBljFTlChzVvhk31MibN6Sy17uOaOe7G62sJElwOrxw/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115548&idx=1&sn=907bff306fbf4394b5e4058c3ec56281&chksm=80d053bab7a7daaca5ae26af5f10e7403b0fef48e794ce93f49cc3126b256b443a6d4fd87053",
-        "key": "2652115548:1",
-        "date": "2025-11-22",
-        "local": "image/race/day4-av.webp"
-      }
-    },
-    {
-      "date": "2025-11-21",
-      "day": 3,
-      "ev": {
-        "title": "FSEC DAY 3丨报告·检测",
-        "short": "报告·检测",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gVkEtcnuUsFm3nA71nJHiawwribPHoN1VDiaTOX6dO1RpicfTHuBwLNlsgBPJTNjl2slZ08WG8YmFslNw/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115509&idx=2&sn=947a00fc9c546a614d0ad4ac3e903c3c&chksm=80d053d3b7a7dac5f5cbbe8cecb05aa9a306d0153f66fe16e53e0611a250136372375d5cd593",
-        "key": "2652115509:2",
-        "date": "2025-11-21",
-        "local": "image/race/day3-ev.webp"
-      },
-      "av": {
-        "title": "FSAC DAY 3丨机械检·无人检·侧倾测试",
-        "short": "机械检·无人检·侧倾测试",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gVkEtcnuUsFm3nA71nJHiawwtWD72IxSpwA5kyMDkFxHp7NL9fvZzQCxic1X4ZP0DPhs6822oHoUyeQ/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115509&idx=1&sn=155c2e297b0e457a724d9c9b08a79ae3&chksm=80d053d3b7a7dac51f0c7fbcf085edf360ff8d12baadde0474517ab0273036943f3fb8e771ca",
-        "key": "2652115509:1",
-        "date": "2025-11-21",
-        "local": "image/race/day3-av.webp"
-      }
-    },
-    {
-      "date": "2025-11-20",
-      "day": 2,
-      "ev": {
-        "title": "FSEC DAY 2丨车检・答辩",
-        "short": "车检・答辩",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gVkEtcnuUsFm3nA71nJHiawwx1ahhN8lu2dib8UFjG5QdyejibUgYX110fQrpXvwbaibicnC5EP5t4kpibA/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115474&idx=2&sn=c17a93391fc853529049103555237ece&chksm=80d053f4b7a7dae22d4ce52180b5de937e8ee18d2fffaa26a48e483d04bcad43d3d4e3b6a6ae",
-        "key": "2652115474:2",
-        "date": "2025-11-20",
-        "local": "image/race/day2-ev.webp"
-      },
-      "av": {
-        "title": "FSAC DAY 2丨车检和设计答辩",
-        "short": "车检和设计答辩",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gVkEtcnuUsFm3nA71nJHiawwtWD72IxSpwA5kyMDkFxHp7NL9fvZzQCxic1X4ZP0DPhs6822oHoUyeQ/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115474&idx=1&sn=d9ca2a648fca0284237f258981736b6f&chksm=80d053f4b7a7dae28f6d65ae92926e21cdb6ac4b35d80c8778982a247c5159b155d1abe8fd5b",
-        "key": "2652115474:1",
-        "date": "2025-11-20",
-        "local": "image/race/day2-av.webp"
-      }
-    },
-    {
-      "date": "2025-11-19",
-      "day": 1,
-      "ev": {
-        "title": "FSEC DAY 1丨赛场・启幕",
-        "short": "赛场・启幕",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gUibGXZA7U1TMicl7py1PW9ribXcQCDmy6GxHIupAGAQ8ZYeib6vR4ZpZoo7SZ24CicuQRPkOTZMkjDnxg/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115446&idx=1&sn=96758be82c9f94c4d5f61758591fcdfc&chksm=80d05010b7a7d90679876da663224206b05ed3dbdcee7337153a8298eb5193d8d0d1e58a5fff",
-        "key": "2652115446:1",
-        "date": "2025-11-19",
-        "local": "image/race/day1-ev.webp"
-      },
-      "av": {
-        "title": "FSAC DAY 1丨赛场・启幕",
-        "short": "赛场・启幕",
-        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/xyKKedNB4gUibGXZA7U1TMicl7py1PW9ribkMLqE4Qo4p5Q7xQktJfSD2QWAm9wGiawUoqoC5iaHb5rFINUicQZiaLcyQ/640",
-        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652115446&idx=2&sn=121607bd4854e27606b22a2a954c91c8&chksm=80d05010b7a7d9060a5cf40b7b3df793fdd24343bf6c62f71b3dd3254d36949cc7d47d6bb5a6",
-        "key": "2652115446:2",
-        "date": "2025-11-19",
-        "local": "image/race/day1-av.webp"
+        "date": "2026-11-18"
       }
     }
   ]

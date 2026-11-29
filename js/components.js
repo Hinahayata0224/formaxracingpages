@@ -52,7 +52,7 @@ var Components = (function () {
         html += '<div class="social-links">';
         html += '<a href="https://weibo.com/u/7822135530" target="_blank" title="Weibo"><i class="fab fa-weibo"></i></a>';
         html += '<a href="https://mp.weixin.qq.com/s/4kNCS-z1ISjhzN9l_gPppA" target="_blank" title="WeChat"><i class="fab fa-weixin"></i></a>';
-        html += '<a href="https://www.douyin.com/user/MS4wLjABAAAASI_A4qRxl4_qRsqXSEQ-MmYTEQxgWa0QbR-hhTGfYvo" target="_blank" title="Douyin"><i class="fab fa-instagram"></i></a>';
+        html += '<a href="https://www.douyin.com/user/MS4wLjABAAAASI_A4qRxl4_qRsqXSEQ-MmYTEQxgWa0QbR-hhTGfYvo" target="_blank" title="Douyin"><i class="fab fa-tiktok"></i></a>';
         html += '<a href="https://space.bilibili.com/398023708?spm_id_from=333.337.search-card.all.click" target="_blank" title="Bilibili"><i class="fab fa-bilibili"></i></a>';
         html += '</div>';
         html += '<p><span data-i18n="footer.copyright">&copy; 2009-2026 Formax Racing</span> <span data-i18n="footer.rights">All rights reserved.</span></p>';

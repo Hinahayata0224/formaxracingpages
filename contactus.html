@@ -22,12 +22,54 @@
     <link rel="stylesheet" href="css/fontawesome/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/effects.css">
+    <style>
+        /* ===== Page-specific Styles: contactus.html =====
+           深色页头带与 fixed 导航栏无缝衔接 + 内容卡片化的深浅层次 */
+        .contact {
+            padding: 0 0 4.5rem;
+            background:
+                radial-gradient(92% 52% at 50% 0%, rgba(80, 152, 224, 0.10) 0%, rgba(255, 255, 255, 0) 62%),
+                linear-gradient(180deg, #f5f7fa 0%, #ffffff 58%);
+        }
+        .contact-head {
+            padding: 7.5rem 1.25rem 3.5rem;
+            text-align: center;
+            background:
+                radial-gradient(78% 128% at 50% 0%, rgba(80, 152, 224, 0.26) 0%, rgba(5, 8, 13, 0) 66%),
+                linear-gradient(180deg, #05080d 0%, #081426 100%);
+        }
+        .contact-head .section-title { margin-bottom: 0; }
+        .contact-head .section-title h2 { color: #fff; }
+        .contact-head .section-title h2::after { width: 56px; background-color: var(--glow-color); }
+        .contact-head .section-title::before { color: var(--glow-color); opacity: 0.85; }
+        .contact-body { padding-top: 3.5rem; }
+        .contact-info-col { padding-top: 0.25rem; }
+        .contact-form-col {
+            background: #fff;
+            border: 1px solid rgba(16, 24, 40, 0.08);
+            border-radius: 16px;
+            padding: 2.25rem 2.25rem 2rem;
+            box-shadow: 0 30px 60px -46px rgba(16, 24, 40, 0.75);
+        }
+        .contact-form-col .btn { width: 100%; margin-top: 0.25rem; }
+        .contact-form-col .btn:disabled { opacity: 0.75; cursor: progress; transform: none; }
+        .contact-form-col .btn .fa-spinner { margin-right: 0.5rem; }
+        @media (max-width: 768px) {
+            .contact-head { padding: 6.25rem 1rem 2.75rem; }
+            .contact-body { padding-top: 2.5rem; }
+            .contact-form-col { padding: 1.5rem 1.25rem 1.35rem; border-radius: 12px; }
+        }
+    </style>
 </head>
 <body data-theme="team">
     <!-- Contact -->
     <section class="contact">
-        <div class="container">
-            <div class="section-title"><h2 data-i18n="contactusPage.title">准备好与我们深入交流了吗</h2></div>
+        <div class="contact-head">
+            <div class="container">
+                <div class="section-title"><h2 data-i18n="contactusPage.title">准备好与我们深入交流了吗</h2></div>
+            </div>
+        </div>
+        <div class="container contact-body">
             <div id="form-message"></div>
             <div class="contact-content">
                 <div class="contact-info-col">
@@ -62,11 +104,12 @@
                     </div>
                 </div>
                 <div class="contact-form-col">
-                    <form action="https://formsubmit.co/70730aaaa@gmail.com" method="POST" enctype="multipart/form-data" id="contact-form">
-                        <input type="hidden" name="_subject" value="Formax车队 - 新联系表单提交">
+                    <form action="https://formsubmit.co/9f76dba6857b1261fc76ea1c7c3ffeb2" method="POST" enctype="multipart/form-data" id="contact-form">
+                        <input type="hidden" name="_subject" value="Formax Racing 网站新联系消息">
                         <input type="hidden" name="_template" value="table">
                         <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_next" value="http://scutracing.top/thankyou.html">
+                        <input type="hidden" name="_cc" value="formax@scutracing.com,youkairen@scutracing.com">
+                        <input type="hidden" name="_next" value="https://scutracing.top/thankyou.html">
                         <div class="form-group">
                             <label for="name" data-i18n="contactusPage.form.nameRequired">姓名 *</label>
                             <input type="text" id="name" name="name" class="form-control" required data-i18n-placeholder="contactusPage.form.name">
@@ -117,44 +160,69 @@
             I18n.init().then(function() { I18n.translatePage(); });
 
             var contactForm = document.getElementById('contact-form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    var formMessage = document.getElementById('form-message');
-                    var submitBtn = this.querySelector('button[type="submit"]');
-                    var originalText = submitBtn.textContent;
-                    submitBtn.textContent = I18n.t('common.sending');
-                    submitBtn.disabled = true;
-                    if (formMessage) formMessage.style.display = 'none';
-                    var fileInput = this.querySelector('input[type="file"]');
-                    if (fileInput && fileInput.files.length > 0) {
-                        var fileSize = fileInput.files[0].size / 1024 / 1024;
-                        if (fileSize > 10) {
-                            e.preventDefault();
-                            if (formMessage) {
-                                formMessage.textContent = I18n.t('common.fileTooLarge');
-                                formMessage.style.backgroundColor = '#ffebee';
-                                formMessage.style.color = '#c62828';
-                                formMessage.style.display = 'block';
-                            }
-                            submitBtn.textContent = originalText;
-                            submitBtn.disabled = false;
-                            return;
-                        }
-                    }
-                    setTimeout(function() {
-                        if (formMessage) {
-                            formMessage.textContent = I18n.t('common.sendSuccess');
-                            formMessage.style.backgroundColor = '#e8f5e9';
-                            formMessage.style.color = '#2e7d32';
-                            formMessage.style.display = 'block';
-                        }
-                        contactForm.reset();
-                        submitBtn.textContent = originalText;
-                        submitBtn.disabled = false;
-                        if (formMessage) formMessage.scrollIntoView({ behavior: 'smooth' });
-                    }, 2000);
-                });
+            if (!contactForm) return;
+
+            var MAX_FILE_MB = 10;
+            var formMessage = document.getElementById('form-message');
+            var submitBtn = contactForm.querySelector('button[type="submit"]');
+
+            function hideMessage() {
+                if (formMessage) formMessage.style.display = 'none';
             }
+
+            function showMessage(text, isError) {
+                if (!formMessage) return;
+                formMessage.textContent = text;
+                formMessage.style.backgroundColor = isError ? '#ffebee' : '#e8f5e9';
+                formMessage.style.color = isError ? '#c62828' : '#2e7d32';
+                formMessage.style.display = 'block';
+            }
+
+            // 提交中：禁用按钮并显示 spinner；成功提交后由浏览器原生跳转 thankyou.html
+            function setLoading(loading) {
+                if (!submitBtn) return;
+                if (loading) {
+                    if (!submitBtn.getAttribute('data-idle-html')) {
+                        submitBtn.setAttribute('data-idle-html', submitBtn.innerHTML);
+                    }
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>' + I18n.t('common.sending');
+                    submitBtn.disabled = true;
+                } else {
+                    var idleHtml = submitBtn.getAttribute('data-idle-html');
+                    if (idleHtml) submitBtn.innerHTML = idleHtml;
+                    submitBtn.disabled = false;
+                }
+            }
+
+            contactForm.addEventListener('submit', function(e) {
+                hideMessage();
+                setLoading(false);
+
+                // 1) 必填项与格式校验：交由浏览器原生约束校验提示
+                if (typeof contactForm.checkValidity === 'function' && !contactForm.checkValidity()) {
+                    e.preventDefault();
+                    if (typeof contactForm.reportValidity === 'function') contactForm.reportValidity();
+                    return;
+                }
+
+                // 2) 附件大小校验（不超过 10MB）
+                var fileInput = contactForm.querySelector('input[type="file"]');
+                if (fileInput && fileInput.files && fileInput.files.length > 0) {
+                    var fileSize = fileInput.files[0].size / 1024 / 1024;
+                    if (fileSize > MAX_FILE_MB) {
+                        e.preventDefault();
+                        showMessage(I18n.t('common.fileTooLarge'), true);
+                        if (formMessage && formMessage.scrollIntoView) {
+                            formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        return;
+                    }
+                }
+
+                // 3) 校验通过：进入 Loading 状态，不再做任何假成功重置，
+                //    由浏览器原生 POST 提交（含附件）后跳转 _next 页面
+                setLoading(true);
+            });
         })();
     </script>
 </body>

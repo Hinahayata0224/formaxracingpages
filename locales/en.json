@@ -76,7 +76,7 @@
                 {
                     "name": "E-Future 26 Electric Race Car",
                     "desc": "2026 season electric car: 233 kg with driver, four in-wheel motors on a 588V platform, 990 N downforce at 60 km/h, L/D 2.75, ClA 6.1.",
-                    "spec1label": "ClA",
+                    "spec1label": "CLA",
                     "spec2label": "Power"
                 },
                 {
@@ -88,7 +88,7 @@
                 {
                     "name": "E-Future 25 Electric Race Car",
                     "desc": "Next-generation electric race car featuring a carbon fiber monocoque and a high-efficiency aero package, powered by four in-wheel motors with 80kW max output.",
-                    "spec1label": "ClA",
+                    "spec1label": "CLA",
                     "spec2label": "Power"
                 },
                 {
@@ -332,6 +332,8 @@
             "ratedEnergy": "Rated Energy"
         },
         "AF24": {
+            "pageTitle": "A-Future24 Racing Car Details - Formax Racing Team",
+            "pageDescription": "SCUT Formula Racing Team - driverless race car",
             "name": "A-Future24 Technical Specifications",
             "imageAlt": "AF24 Image",
             "cameraModel": "Zed (stereo)",
@@ -353,6 +355,8 @@
             ]
         },
         "AF25": {
+            "pageTitle": "A-Future25 Racing Car Details - Formax Racing Team",
+            "pageDescription": "SCUT Formula Racing Team - driverless race car",
             "name": "A-Future25 Technical Specifications",
             "imageAlt": "AF25 Image",
             "cameraModel": "SUA630C (triple camera)",
@@ -384,6 +388,8 @@
             ]
         },
         "EF24": {
+            "pageTitle": "E-Future24 Racing Car Details - Formax Racing Team",
+            "pageDescription": "SCUT Formula Racing Team - electric race car",
             "name": "E-Future24 Technical Specifications",
             "imageAlt": "EF24 Image",
             "innovations": [
@@ -404,6 +410,8 @@
             ]
         },
         "EF25": {
+            "pageTitle": "E-Future25 Racing Car Details - Formax Racing Team",
+            "pageDescription": "SCUT Formula Racing Team - electric race car",
             "name": "E-Future25 Technical Specifications",
             "imageAlt": "EF25 Image",
             "innovations": [
@@ -424,6 +432,8 @@
             ]
         },
         "EF26": {
+            "pageTitle": "E-Future26 Racing Car Details - Formax Racing Team",
+            "pageDescription": "SCUT Formula Racing Team - 2026 season electric race car",
             "name": "E-Future26 Technical Specifications",
             "imageAlt": "E-Future26",
             "innovations": [
@@ -442,6 +452,8 @@
             ]
         },
         "AF26": {
+            "pageTitle": "A-Future26 Racing Car Details - Formax Racing Team",
+            "pageDescription": "SCUT Formula Racing Team - 2026 season driverless race car",
             "name": "A-Future26 Technical Specifications",
             "imageAlt": "A-Future26",
             "innovations": [

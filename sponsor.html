@@ -96,6 +96,28 @@
             .benefits-grid { grid-template-columns: repeat(2, 1fr); }
             .hero h1 { font-size: 2.5rem; }
         }
+        /* 移动端 / 无悬停设备：权益卡片标题与正文常驻显示，不再依赖 :hover */
+        @media (max-width: 768px), (hover: none) {
+            .benefit-card {
+                height: auto;
+                min-height: 180px;
+                padding: 1.75rem 1.5rem;
+            }
+            .benefit-card h2 {
+                transform: none;
+                margin-bottom: 0.75rem;
+                color: var(--secondary-color);
+            }
+            .benefit-card p {
+                position: static;
+                padding: 0;
+                opacity: 1;
+                transform: none;
+            }
+            .benefit-card:hover { transform: none; }
+            .benefit-card:hover h2 { transform: none; }
+            .benefit-card:hover p { opacity: 1; transform: none; }
+        }
         @media (max-width: 576px) {
             .benefits-grid { grid-template-columns: 1fr; }
             .platforms-container { flex-direction: column; align-items: center; }

@@ -41,7 +41,7 @@
 
         .team-members {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 2rem;
         }
         .member {
@@ -83,6 +83,10 @@
 
         @media (max-width: 768px) {
             .sub-hero h1 { font-size: 2.5rem; }
+            /* 移动端固定 2 列：卡片宽高比接近人像原图 3:4，避免细条裁切 */
+            .team-members { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .member-info { padding: 1.1rem 0.9rem; }
+            .member-info h3 { font-size: 1.05rem; }
         }
     </style>
 </head>

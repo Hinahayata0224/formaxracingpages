@@ -340,8 +340,11 @@
             padding: 1rem 0.5rem 2rem 0.5rem;
             -webkit-overflow-scrolling: touch;
             scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scroll-padding-left: 0.5rem;
             justify-content: flex-start;
         }
+        .cars-container:focus-visible { outline: 2px solid var(--glow-color); outline-offset: 4px; border-radius: 12px; }
         .cars-container::-webkit-scrollbar { height: 8px; }
         .cars-container::-webkit-scrollbar-track { background: #e0e0e0; border-radius: 4px; }
         .cars-container::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
@@ -350,6 +353,8 @@
             flex: 1;
             min-width: 350px;
             max-width: 500px;
+            scroll-snap-align: start;
+            scroll-snap-stop: normal;
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 5px 15px var(--card-shadow);
@@ -369,6 +374,84 @@
         .spec { text-align: center; padding: 1rem; min-width: 150px; }
         .spec i { font-size: 2rem; color: var(--primary-color); margin-bottom: 0; }
         .car-detail-btn { margin-top: 0.5rem; text-align: center; width: 100%; }
+
+        /* 赛车展示：横向滚动导航控件（赛季胶囊 + 进度 + 左右箭头） */
+        .car-showcase .section-title { margin-bottom: 2.4rem; }
+        .car-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0 0 1.6rem;
+        }
+        .car-nav-years { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+        .car-year {
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(26, 63, 110, 0.2);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--primary-color);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.4;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .car-year:hover { border-color: var(--primary-color); transform: translateY(-1px); }
+        .car-year[aria-pressed="true"] {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--accent-color);
+            box-shadow: 0 12px 26px -16px rgba(26, 63, 110, 0.95);
+        }
+        .car-nav-progress {
+            position: relative;
+            flex: 1 1 140px;
+            min-width: 90px;
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(26, 63, 110, 0.13);
+            overflow: hidden;
+        }
+        .car-nav-progress-bar {
+            display: block;
+            width: 30%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--primary-color), var(--glow-color));
+            transition: width 0.2s ease, margin-left 0.2s ease;
+        }
+        .car-nav-arrows { display: flex; gap: 0.55rem; margin-left: auto; }
+        .car-nav-btn {
+            width: 46px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(26, 63, 110, 0.18);
+            background: #fff;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 10px 22px -16px rgba(16, 24, 40, 0.8);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+        }
+        .car-nav-btn:hover:not(:disabled) {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -18px rgba(26, 63, 110, 0.9);
+        }
+        .car-nav-btn:disabled { opacity: 0.32; cursor: not-allowed; box-shadow: none; }
+        .car-nav-btn:focus-visible,
+        .car-year:focus-visible { outline: 2px solid var(--glow-color); outline-offset: 3px; }
 
         /* Team Hero */
 
@@ -597,8 +680,12 @@
             .carousel-indicators { bottom: 2rem; gap: 0.45rem; }
             .indicator { width: 20px; }
             .indicator.active { width: 34px; }
-            .cars-container { flex-direction: column; align-items: center; }
-            .car-card { width: 100%; }
+            .cars-container { flex-direction: column; align-items: center; scroll-snap-type: none; scroll-padding-left: 0; }
+            .car-card { width: 100%; min-width: 0; }
+            .car-nav { gap: 0.7rem; margin-bottom: 1.1rem; }
+            .car-nav-progress, .car-nav-arrows { display: none; }
+            .car-nav-years { width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 2px; }
+            .car-year { padding: 0.42rem 1rem; font-size: 0.82rem; }
             .news-item { padding: 1.2rem; }
             .platinum-sponsors .sponsor { max-width: 200px; }
             .gold-sponsors .sponsor { max-width: 150px; }
@@ -641,6 +728,7 @@
             .splash-logo { animation: none; opacity: 1; transform: none; }
             .splash-ring-wrap { animation: none; opacity: 1; }
             .splash-ring { animation: none; border-top-color: rgba(255, 255, 255, 0.45); }
+            .cars-container { scroll-behavior: auto; }
         }
     </style>
     <noscript><style>.splash{display:none !important}</style></noscript>
@@ -736,7 +824,19 @@
             <div class="section-title">
                 <h2 data-i18n="index.carShowcase.title">赛车展示</h2>
             </div>
-            <div class="cars-container">
+            <div class="car-nav" data-car-nav>
+                <div class="car-nav-years" role="group" aria-label="按赛季快速定位">
+                    <button type="button" class="car-year" data-target-index="0" aria-pressed="true">2026</button>
+                    <button type="button" class="car-year" data-target-index="2" aria-pressed="false">2025</button>
+                    <button type="button" class="car-year" data-target-index="4" aria-pressed="false">2024</button>
+                </div>
+                <div class="car-nav-progress" aria-hidden="true"><span class="car-nav-progress-bar"></span></div>
+                <div class="car-nav-arrows">
+                    <button type="button" class="car-nav-btn car-nav-prev" aria-label="Previous cars"><i class="fas fa-chevron-left"></i></button>
+                    <button type="button" class="car-nav-btn car-nav-next" aria-label="Next cars"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="cars-container" tabindex="0" role="group" aria-label="赛车列表，可横向滚动">
                 <div class="car-card car-card-ev" onclick="location.href='EF26_detail.html'">
                     <div class="car-image"><img width="1200" height="800" src="image/vehicle/EF26.jpg" alt="E-Future 26" loading="lazy" decoding="async"></div>
                     <div class="car-info">
@@ -767,7 +867,7 @@
                         <h3 data-i18n="index.carShowcase.cars.2.name">E-Future 25 电动方程式赛车</h3>
                         <p data-i18n="index.carShowcase.cars.2.desc">新一代电动赛车，采用碳纤维单体壳及高效空气动力学套件，搭载四轮边电机系统，最大输出功率80kW。</p>
                         <div class="car-specs">
-                            <div class="spec"><i class="fas fa-wind"></i><h4>CLA</h4><p>6.0</p></div>
+                            <div class="spec"><i class="fas fa-wind"></i><h4 data-i18n="index.carShowcase.cars.2.spec1label">CLA</h4><p>6.0</p></div>
                             <div class="spec"><i class="fas fa-bolt"></i><h4 data-i18n="index.carShowcase.cars.2.spec2label">功率</h4><p>80 kW</p></div>
                         </div>
                         <div class="car-detail-btn"><a href="EF25_detail.html" class="btn" data-i18n="common.viewDetail">查看详情</a></div>
@@ -1069,6 +1169,168 @@
                     startSlideShow();
                 }, { passive: true });
             });
+        })();
+    </script>
+
+    <script>
+        /* 首页「赛车展示」横向滚动交互：左右切换 + 赛季快速定位 + 进度条/禁用态同步 */
+        (function () {
+            'use strict';
+
+            function initCarShowcaseNav() {
+                var root = document.querySelector('.car-showcase');
+                if (!root) return;
+                var track = root.querySelector('.cars-container');
+                var nav = root.querySelector('[data-car-nav]');
+                if (!track || !nav) return;
+
+                var cards = Array.prototype.slice.call(track.querySelectorAll('.car-card'));
+                var years = Array.prototype.slice.call(nav.querySelectorAll('.car-year'));
+                var prevBtn = nav.querySelector('.car-nav-prev');
+                var nextBtn = nav.querySelector('.car-nav-next');
+                var bar = nav.querySelector('.car-nav-progress-bar');
+                if (!cards.length || !prevBtn || !nextBtn) return;
+
+                var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+                var behavior = reduceMotion ? 'auto' : 'smooth';
+                var ticking = false;
+
+                /* 桌面端（横向溢出）才启用翻页；移动端为纵向堆叠 */
+                function isHorizontal() {
+                    return track.scrollWidth - track.clientWidth > 8;
+                }
+
+                function trackPaddingLeft() {
+                    var pad = parseFloat(getComputedStyle(track).paddingLeft);
+                    return isNaN(pad) ? 0 : pad;
+                }
+
+                function trackGap() {
+                    var cs = getComputedStyle(track);
+                    var gap = parseFloat(cs.columnGap || cs.gap);
+                    return isNaN(gap) ? 0 : gap;
+                }
+
+                function scrollToLeft(left) {
+                    if (typeof track.scrollTo === 'function') {
+                        track.scrollTo({ left: left, behavior: behavior });
+                    } else {
+                        track.scrollLeft = left;
+                    }
+                }
+
+                /* 按「一张卡 + 一个间距」翻页 */
+                function step(direction) {
+                    if (!isHorizontal()) return;
+                    var size = cards[0].getBoundingClientRect().width + trackGap();
+                    scrollToLeft(track.scrollLeft + direction * size);
+                }
+
+                /* 当前激活卡片：横向按左边缘对齐判定，纵向按视口中线判定 */
+                function currentIndex() {
+                    var best = 0;
+                    var bestDist = Infinity;
+                    var i, dist;
+                    if (isHorizontal()) {
+                        var anchor = track.getBoundingClientRect().left + trackPaddingLeft();
+                        for (i = 0; i < cards.length; i++) {
+                            dist = Math.abs(cards[i].getBoundingClientRect().left - anchor);
+                            if (dist < bestDist) { bestDist = dist; best = i; }
+                        }
+                    } else {
+                        var center = window.innerHeight / 2;
+                        for (i = 0; i < cards.length; i++) {
+                            var r = cards[i].getBoundingClientRect();
+                            dist = Math.abs((r.top + r.bottom) / 2 - center);
+                            if (dist < bestDist) { bestDist = dist; best = i; }
+                        }
+                    }
+                    return best;
+                }
+
+                function syncState() {
+                    var canScroll = isHorizontal();
+                    var max = Math.max(0, track.scrollWidth - track.clientWidth);
+                    var left = track.scrollLeft;
+
+                    prevBtn.disabled = !canScroll || left <= 1;
+                    nextBtn.disabled = !canScroll || left >= max - 1;
+
+                    if (bar) {
+                        if (!canScroll || max <= 0) {
+                            bar.style.width = '100%';
+                            bar.style.marginLeft = '0';
+                        } else {
+                            var thumb = Math.max(Math.min(1, track.clientWidth / track.scrollWidth) * 100, 8);
+                            var progress = Math.min(1, Math.max(0, left / max));
+                            bar.style.width = thumb.toFixed(2) + '%';
+                            bar.style.marginLeft = (progress * (100 - thumb)).toFixed(2) + '%';
+                        }
+                    }
+
+                    /* 高亮「不大于当前卡片序号的最大赛季锚点」；
+                       滚到最右端时最后几辆车无法再左对齐，直接以最后一个赛季为准 */
+                    var idx = (max > 0 && left >= max - 1) ? cards.length - 1 : currentIndex();
+                    var active = null;
+                    years.forEach(function (btn) {
+                        var t = parseInt(btn.getAttribute('data-target-index'), 10);
+                        if (isNaN(t) || t > idx) return;
+                        if (active === null || t >= active) active = t;
+                    });
+                    if (active === null) active = 0;
+                    years.forEach(function (btn) {
+                        var t = parseInt(btn.getAttribute('data-target-index'), 10);
+                        btn.setAttribute('aria-pressed', t === active ? 'true' : 'false');
+                    });
+                }
+
+                function requestSync() {
+                    if (ticking) return;
+                    ticking = true;
+                    window.requestAnimationFrame(function () {
+                        ticking = false;
+                        syncState();
+                    });
+                }
+
+                prevBtn.addEventListener('click', function () { step(-1); });
+                nextBtn.addEventListener('click', function () { step(1); });
+
+                years.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var t = parseInt(btn.getAttribute('data-target-index'), 10);
+                        if (isNaN(t)) t = 0;
+                        t = Math.min(cards.length - 1, Math.max(0, t));
+                        var card = cards[t];
+                        if (!card) return;
+
+                        if (isHorizontal()) {
+                            var left = card.getBoundingClientRect().left - track.getBoundingClientRect().left
+                                + track.scrollLeft - trackPaddingLeft();
+                            scrollToLeft(left);
+                        } else if (card.scrollIntoView) {
+                            card.scrollIntoView({ behavior: behavior, block: 'center' });
+                        }
+                        syncState();
+                    });
+                });
+
+                track.addEventListener('scroll', requestSync, { passive: true });
+                window.addEventListener('resize', requestSync);
+                window.addEventListener('orientationchange', requestSync);
+                window.addEventListener('load', requestSync);
+                if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+                    document.fonts.ready.then(requestSync, function () {});
+                }
+
+                syncState();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCarShowcaseNav);
+            } else {
+                initCarShowcaseNav();
+            }
         })();
     </script>
 

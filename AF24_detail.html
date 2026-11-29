@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="华南理工大学Formax方程式赛车队-无人车介绍">
-    <title>A-Future24 Racing Car Details - Formax Racing Team</title>
+    <meta name="description" data-i18n-content="detail.AF24.pageDescription" content="华南理工大学Formax方程式赛车队-无人车介绍">
+    <title data-i18n="detail.AF24.pageTitle">A-Future24 Racing Car Details - Formax Racing Team</title>
     <link rel="canonical" href="https://scutracing.top/AF24_detail.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Formax Racing">
@@ -92,6 +92,31 @@
         .spec-label { color: rgba(255, 255, 255, 0.62); }
         @media (max-width: 768px) {
             .car-detail-header { flex-direction: column; }
+        }
+        /* 移动端 / 无悬停设备：创新亮点文字常驻显示，不再依赖 :hover 滑出 */
+        @media (max-width: 768px), (hover: none) {
+            .innovation-card {
+                height: auto;
+                min-height: 260px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+            }
+            .innovation-card img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .innovation-card:hover .innovation-image { transform: none; }
+            .innovation-overlay {
+                position: relative;
+                transform: translateY(0);
+                background: linear-gradient(to top, rgba(13, 17, 23, 0.96) 0%, rgba(13, 17, 23, 0.85) 75%, rgba(13, 17, 23, 0.55) 100%);
+                padding-top: 5rem;
+            }
+            .innovation-card:hover .innovation-overlay { transform: translateY(0); }
         }
     </style>
 </head>

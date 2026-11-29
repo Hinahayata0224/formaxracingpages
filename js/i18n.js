@@ -199,6 +199,15 @@ var I18n = (function () {
     }
 
     // ---------- 设置语言 ----------
+    /*
+     * 不再对 document.body 做 opacity: 0 的淡出/淡入：
+     *   1) 顶部导航栏是 position: fixed，挂在 body 上的透明度会把它一起隐藏 → 整页闪白/闪黑；
+     *   2) translatePage() 的文本替换完全在内存中同步完成（翻译文件已预加载），
+     *      本来就不需要先把页面隐藏 150ms 再显示；
+     *   3) body 上的 transition 还会和页面自身样式互相干扰，导致掉帧。
+     * 现在直接同步切换文案：切换立即生效、导航栏稳定不闪。
+     * （instant 参数保留以兼容既有调用，两种模式现在都是即时切换。）
+     */
     function setLocale(locale, instant) {
         if (supportedLocales.indexOf(locale) === -1) return;
 
@@ -215,20 +224,19 @@ var I18n = (function () {
         }
 
         return promise.then(function () {
-            if (instant) {
-                translatePage(locale);
-            } else {
-                // Smooth transition
-                document.body.style.opacity = '0';
-                document.body.style.transition = 'opacity 0.15s ease';
-                setTimeout(function () {
-                    translatePage(locale);
-                    document.body.style.opacity = '1';
-                    setTimeout(function () {
-                        document.body.style.transition = '';
-                    }, 200);
-                }, 150);
-            }
+            translatePage(locale);
+
+            // 兼容旧接口：除 onChange 订阅外，再派发一次 DOM 事件，方便页面级脚本监听
+            try {
+                document.dispatchEvent(new CustomEvent('i18n:change', {
+                    detail: { locale: locale, previous: prev }
+                }));
+            } catch (e) { /* 老浏览器不支持 CustomEvent 构造器时忽略 */ }
+        }, function (err) {
+            // 仅当翻译文件加载失败时回滚：避免 <html lang> 与文案不一致
+            currentLocale = prev;
+            localStorage.setItem('formax-lang', prev);
+            console.warn('[i18n] 切换语言失败：', err && err.message);
         });
     }
 
