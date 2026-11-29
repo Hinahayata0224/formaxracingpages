@@ -838,7 +838,7 @@
             </div>
             <div class="cars-container" tabindex="0" role="group" aria-label="赛车列表，可横向滚动">
                 <div class="car-card car-card-ev" onclick="location.href='EF26_detail.html'">
-                    <div class="car-image"><img width="1200" height="800" src="image/vehicle/EF26.jpg" alt="E-Future 26" loading="lazy" decoding="async"></div>
+                    <div class="car-image"><img width="1200" height="800" src="image/vehicle/EF26.webp" alt="E-Future 26" loading="lazy" decoding="async"></div>
                     <div class="car-info">
                         <h3 data-i18n="index.carShowcase.cars.0.name">E-Future 26 电动方程式赛车</h3>
                         <p data-i18n="index.carShowcase.cars.0.desc">2026赛季电动赛车，整备质量233kg，四轮边电机配588V高压平台，60kph下压力990N、升阻比2.75、整车CLA 6.1。</p>
@@ -850,7 +850,7 @@
                     </div>
                 </div>
                 <div class="car-card car-card-av" onclick="location.href='AF26_detail.html'">
-                    <div class="car-image"><img width="1200" height="800" src="image/vehicle/AF26.jpg" alt="A-Future 26" loading="lazy" decoding="async"></div>
+                    <div class="car-image"><img width="1200" height="800" src="image/vehicle/AF26.webp" alt="A-Future 26" loading="lazy" decoding="async"></div>
                     <div class="car-info">
                         <h3 data-i18n="index.carShowcase.cars.1.name">A-Future 26 无人驾驶方程式赛车</h3>
                         <p data-i18n="index.carShowcase.cars.1.desc">2026赛季无人赛车，雷达迁至主环并重构感知链路，获全国亚军与高速循迹第二名。</p>
@@ -1173,7 +1173,12 @@
     </script>
 
     <script>
-        /* 首页「赛车展示」横向滚动交互：左右切换 + 赛季快速定位 + 进度条/禁用态同步 */
+        /* 首页「赛车展示」横向滚动交互：按「赛季」翻页 + 赛季快速定位 + 进度条/禁用态同步
+           每个赛季 2 辆车（2026: 卡片 0/1、2025: 卡片 2/3、2024: 卡片 4/5），左右箭头每次跨一个
+           赛季，所以从 2026 点一次右箭头必定到 2025、再一次到 2024，不会停在同赛季的第二辆车。
+           宽屏下末尾赛季会被 max = scrollWidth - clientWidth 截断，因此每个赛季的实际落点取
+           Math.min(max, 该赛季首卡的左对齐位置)，当前赛季 = 距离当前 scrollLeft 最近的那个落点
+           （距离相等时取更靠后的赛季）。 */
         (function () {
             'use strict';
 
@@ -1191,9 +1196,19 @@
                 var bar = nav.querySelector('.car-nav-progress-bar');
                 if (!cards.length || !prevBtn || !nextBtn) return;
 
+                /* 赛季锚点：每个赛季按钮对应的首卡序号（data-target-index: 0 / 2 / 4） */
+                var seasonCards = years.map(function (btn, i) {
+                    var t = parseInt(btn.getAttribute('data-target-index'), 10);
+                    if (isNaN(t)) t = i * 2;
+                    return Math.min(cards.length - 1, Math.max(0, t));
+                });
+                if (!seasonCards.length) seasonCards = [0];
+
                 var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
                 var behavior = reduceMotion ? 'auto' : 'smooth';
                 var ticking = false;
+                /* 最近一次程序化滚动的目标（供连点箭头时判断「在途赛季」） */
+                var pendingTarget = null;
 
                 /* 桌面端（横向溢出）才启用翻页；移动端为纵向堆叠 */
                 function isHorizontal() {
@@ -1205,10 +1220,83 @@
                     return isNaN(pad) ? 0 : pad;
                 }
 
-                function trackGap() {
-                    var cs = getComputedStyle(track);
-                    var gap = parseFloat(cs.columnGap || cs.gap);
-                    return isNaN(gap) ? 0 : gap;
+                /* 可滚动的最大距离 */
+                function maxScroll() {
+                    return Math.max(0, track.scrollWidth - track.clientWidth);
+                }
+
+                /* 某张卡左边缘对齐到可视区起点所需的 scrollLeft（未按 max 截断） */
+                function cardLeft(index) {
+                    var card = cards[index];
+                    if (!card) return 0;
+                    return card.getBoundingClientRect().left - track.getBoundingClientRect().left
+                        + track.scrollLeft - trackPaddingLeft();
+                }
+
+                /* 各赛季的实际落点：宽屏下末尾赛季会被 max 截断（视口能并排放 2~3 张卡） */
+                function seasonStops() {
+                    var max = maxScroll();
+                    return seasonCards.map(function (idx) {
+                        return Math.min(max, Math.max(0, cardLeft(idx)));
+                    });
+                }
+
+                /* 当前赛季序号：距离当前 scrollLeft 最近的锚点，距离相等时取更靠后的赛季 */
+                function currentSeasonIndex(stops) {
+                    var points = stops || seasonStops();
+                    var left = track.scrollLeft;
+                    var best = 0;
+                    var bestDist = Infinity;
+                    var dist;
+                    for (var i = points.length - 1; i >= 0; i--) {
+                        dist = Math.abs(points[i] - left);
+                        if (dist < bestDist) { bestDist = dist; best = i; }
+                    }
+                    return best;
+                }
+
+                /* 移动端纵向堆叠：先按视口中线找最近卡片，再折算成赛季序号 */
+                function currentSeasonIndexVertical() {
+                    var center = window.innerHeight / 2;
+                    var cardIdx = 0;
+                    var bestDist = Infinity;
+                    var dist;
+                    for (var i = 0; i < cards.length; i++) {
+                        var r = cards[i].getBoundingClientRect();
+                        dist = Math.abs((r.top + r.bottom) / 2 - center);
+                        if (dist < bestDist) { bestDist = dist; cardIdx = i; }
+                    }
+                    var season = 0;
+                    seasonCards.forEach(function (idx, k) {
+                        if (idx <= cardIdx) season = k;
+                    });
+                    return season;
+                }
+
+                function activeSeasonIndex() {
+                    return isHorizontal() ? currentSeasonIndex() : currentSeasonIndexVertical();
+                }
+
+                /* 平滑滚动到第 k 个赛季的落点 */
+                function scrollToSeason(index) {
+                    var stops = seasonStops();
+                    var k = Math.min(stops.length - 1, Math.max(0, index));
+                    pendingTarget = { index: k, left: stops[k], at: Date.now() };
+                    scrollToLeft(stops[k]);
+                    return k;
+                }
+
+                /* 连点箭头的基准赛季：平滑滚动未到站时以「在途目标」为基准，
+                   保证 2026 → 2025 动画途中再点一次右箭头能继续推进到 2024 */
+                function baseSeasonIndex() {
+                    if (!pendingTarget) return currentSeasonIndex();
+                    if (Date.now() - pendingTarget.at > 900) return currentSeasonIndex();
+                    if (Math.abs(track.scrollLeft - pendingTarget.left) <= 2) return currentSeasonIndex();
+                    return pendingTarget.index;
+                }
+
+                function clearPendingTarget() {
+                    pendingTarget = null;
                 }
 
                 function scrollToLeft(left) {
@@ -1219,42 +1307,22 @@
                     }
                 }
 
-                /* 按「一张卡 + 一个间距」翻页 */
+                /* 左右箭头：按「赛季」整段翻页 —— 2026 ↔ 2025 ↔ 2024，一次点击跨一个赛季 */
                 function step(direction) {
                     if (!isHorizontal()) return;
-                    var size = cards[0].getBoundingClientRect().width + trackGap();
-                    scrollToLeft(track.scrollLeft + direction * size);
-                }
-
-                /* 当前激活卡片：横向按左边缘对齐判定，纵向按视口中线判定 */
-                function currentIndex() {
-                    var best = 0;
-                    var bestDist = Infinity;
-                    var i, dist;
-                    if (isHorizontal()) {
-                        var anchor = track.getBoundingClientRect().left + trackPaddingLeft();
-                        for (i = 0; i < cards.length; i++) {
-                            dist = Math.abs(cards[i].getBoundingClientRect().left - anchor);
-                            if (dist < bestDist) { bestDist = dist; best = i; }
-                        }
-                    } else {
-                        var center = window.innerHeight / 2;
-                        for (i = 0; i < cards.length; i++) {
-                            var r = cards[i].getBoundingClientRect();
-                            dist = Math.abs((r.top + r.bottom) / 2 - center);
-                            if (dist < bestDist) { bestDist = dist; best = i; }
-                        }
-                    }
-                    return best;
+                    scrollToSeason(baseSeasonIndex() + direction);
                 }
 
                 function syncState() {
                     var canScroll = isHorizontal();
-                    var max = Math.max(0, track.scrollWidth - track.clientWidth);
+                    var max = maxScroll();
                     var left = track.scrollLeft;
+                    var stops = seasonStops();
+                    var active = activeSeasonIndex();
 
-                    prevBtn.disabled = !canScroll || left <= 1;
-                    nextBtn.disabled = !canScroll || left >= max - 1;
+                    /* 箭头按赛季推进，首/末赛季即分别对应起点与最右端 */
+                    prevBtn.disabled = !canScroll || active <= 0;
+                    nextBtn.disabled = !canScroll || active >= stops.length - 1;
 
                     if (bar) {
                         if (!canScroll || max <= 0) {
@@ -1268,19 +1336,9 @@
                         }
                     }
 
-                    /* 高亮「不大于当前卡片序号的最大赛季锚点」；
-                       滚到最右端时最后几辆车无法再左对齐，直接以最后一个赛季为准 */
-                    var idx = (max > 0 && left >= max - 1) ? cards.length - 1 : currentIndex();
-                    var active = null;
-                    years.forEach(function (btn) {
-                        var t = parseInt(btn.getAttribute('data-target-index'), 10);
-                        if (isNaN(t) || t > idx) return;
-                        if (active === null || t >= active) active = t;
-                    });
-                    if (active === null) active = 0;
-                    years.forEach(function (btn) {
-                        var t = parseInt(btn.getAttribute('data-target-index'), 10);
-                        btn.setAttribute('aria-pressed', t === active ? 'true' : 'false');
+                    /* 高亮当前赛季（由 seasonStops 最近锚点判定，宽屏 max 截断也准确） */
+                    years.forEach(function (btn, i) {
+                        btn.setAttribute('aria-pressed', i === active ? 'true' : 'false');
                     });
                 }
 
@@ -1296,26 +1354,30 @@
                 prevBtn.addEventListener('click', function () { step(-1); });
                 nextBtn.addEventListener('click', function () { step(1); });
 
-                years.forEach(function (btn) {
+                years.forEach(function (btn, i) {
                     btn.addEventListener('click', function () {
-                        var t = parseInt(btn.getAttribute('data-target-index'), 10);
-                        if (isNaN(t)) t = 0;
-                        t = Math.min(cards.length - 1, Math.max(0, t));
-                        var card = cards[t];
-                        if (!card) return;
-
                         if (isHorizontal()) {
-                            var left = card.getBoundingClientRect().left - track.getBoundingClientRect().left
-                                + track.scrollLeft - trackPaddingLeft();
-                            scrollToLeft(left);
-                        } else if (card.scrollIntoView) {
-                            card.scrollIntoView({ behavior: behavior, block: 'center' });
+                            /* 直接滚到该赛季的实际落点（宽屏末季 = max） */
+                            scrollToSeason(i);
+                        } else {
+                            var card = cards[seasonCards[i]];
+                            if (card && card.scrollIntoView) {
+                                card.scrollIntoView({ behavior: behavior, block: 'center' });
+                            }
                         }
                         syncState();
                     });
                 });
 
                 track.addEventListener('scroll', requestSync, { passive: true });
+                /* 用户自己拖动/滚轮/键盘滚动时，作废「在途目标」，避免连点基准过期 */
+                ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evt) {
+                    track.addEventListener(evt, clearPendingTarget, { passive: true });
+                });
+                /* 平滑滚动结束后清空在途目标 */
+                track.addEventListener('scrollend', clearPendingTarget);
+                /* 移动端是整页纵向滚动，卡片高亮要跟随 window 滚动更新 */
+                window.addEventListener('scroll', requestSync, { passive: true });
                 window.addEventListener('resize', requestSync);
                 window.addEventListener('orientationchange', requestSync);
                 window.addEventListener('load', requestSync);

@@ -576,8 +576,121 @@ input[type="file"]::file-selector-button:hover {
 footer {
     background-color: var(--team-primary);
     color: var(--accent-color);
-    padding: 3rem 0;
+    padding: 3.5rem 0 0;
     text-align: center;
+    /* 页脚专用色阶：文字为半透明白，强调色跟随当前主题 */
+    --footer-ink: rgba(255, 255, 255, 0.7);
+    --footer-ink-strong: #fff;
+    --footer-accent: var(--accent-soft);
+}
+
+/* 三栏：品牌与学院归属 / 站内快速导航 / 联系与社媒 */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1.4fr;
+    gap: 2.5rem;
+    text-align: left;
+    align-items: start;
+}
+
+.footer-brand .footer-logo {
+    display: block;
+    height: 46px;
+    width: auto;
+    max-width: 220px;
+    margin-bottom: 1.15rem;
+}
+
+.footer-affiliation {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--footer-ink);
+    max-width: 34ch;
+}
+
+.footer-slogan {
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--primary-color);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    color: var(--footer-accent);
+}
+
+.footer-nav h4,
+.footer-contact h4 {
+    position: relative;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--footer-ink-strong);
+}
+
+.footer-nav h4::after,
+.footer-contact h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--primary-color);
+}
+
+/* 双列紧凑链接网格 */
+.footer-nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1.2rem;
+}
+
+.footer-nav-links a {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--footer-ink);
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-nav-links a:hover,
+.footer-nav-links a:focus-visible {
+    color: var(--footer-ink-strong);
+    transform: translateX(3px);
+}
+
+.footer-contact .footer-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--footer-ink);
+}
+
+.footer-meta i {
+    flex: none;
+    width: 1rem;
+    margin-top: 0.28rem;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--footer-accent);
+}
+
+.footer-meta a {
+    color: var(--footer-ink);
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-meta a:hover {
+    color: var(--footer-ink-strong);
+    border-bottom-color: var(--primary-color);
 }
 
 .social-links {
@@ -605,6 +718,83 @@ footer {
 .social-links i {
     font-size: 1.2rem;
 }
+
+/* 社媒图标贴齐第三栏左边缘 */
+.footer-contact .social-links {
+    justify-content: flex-start;
+    margin: 1.2rem 0 0;
+    gap: 0.55rem;
+}
+
+.footer-contact .social-links a {
+    margin: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.25s;
+}
+
+.footer-contact .social-links a:hover {
+    background-color: var(--primary-color);
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    margin-top: 2.6rem;
+    padding: 1.4rem 0 1.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-affiliation {
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 2.6rem 0 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.9rem;
+        text-align: left;
+    }
+
+    .footer-slogan {
+        letter-spacing: 0.1em;
+    }
+
+    .footer-bottom {
+        margin-top: 2rem;
+        text-align: center;
+    }
+}
+
+/* ---------- 赛车详情页：跨车型快速导航 ----------
+   .car-switcher 的完整样式由 css/detail.css 第 8 节维护（仅 6 个 *_detail.html 加载该表），
+   这里不再重复定义，避免两份互相覆盖的组件样式。
+   注入结构以 js/components.js 的 buildCarSwitcher() 为准：
+   section.car-switcher > h2.car-switcher-title + .car-switcher-links
+     > a.car-switcher-card(.is-ev|.is-av) > .car-switcher-label + .car-switcher-name
+       + .car-switcher-meta > .car-switcher-tag + .car-switcher-year
+   + .car-switcher-all > .car-switcher-all-label + .car-switcher-pills
+     > a.car-switcher-pill(.is-ev|.is-av|.is-current) > .pill-id + .pill-year
+   —— 修改注入结构时请同步 css/detail.css。 */
 
 /* ---------- Floating Lang Switcher ---------- */
 .lang-float {

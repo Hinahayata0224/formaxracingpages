@@ -30,7 +30,14 @@
     },
     "footer": {
         "copyright": "\u00a9 2009-2026 Formax Racing Team",
-        "rights": "All Rights Reserved."
+        "rights": "All Rights Reserved.",
+        "affiliation": "South China University of Technology \u00b7 School of Mechanical and Automotive Engineering / Shien-Ming Wu School of Intelligent Engineering",
+        "slogan": "Dare to Fight, Strive for Perfection",
+        "quickLinks": "Quick Links",
+        "contactTitle": "Contact & Follow",
+        "address": "1/F Automotive Technology Building, SCUT Wushan Campus, Tianhe District, Guangzhou",
+        "ef26Link": "E-Future 26 Electric Car",
+        "af26Link": "A-Future 26 Driverless Car"
     },
     "index": {
         "pageTitle": "Formax Racing Team",
@@ -330,6 +337,16 @@
             "sensor": "Sensors",
             "ins": "INS",
             "ratedEnergy": "Rated Energy"
+        },
+        "switcher": {
+            "title": "Explore Other Cars",
+            "sameSeasonEv": "Same-Season Electric Car",
+            "sameSeasonAv": "Same-Season Driverless Car",
+            "prevGen": "Previous Generation",
+            "nextGen": "Next Generation",
+            "allCars": "All Cars",
+            "typeEv": "EV",
+            "typeAv": "Driverless"
         },
         "AF24": {
             "pageTitle": "A-Future24 Racing Car Details - Formax Racing Team",

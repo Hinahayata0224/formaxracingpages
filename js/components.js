@@ -45,20 +45,190 @@ var Components = (function () {
         return html;
     }
 
-    function buildFooter() {
+    /* 页脚社媒矩阵（微博 / 微信 / 抖音 / Bilibili） */
+    var SOCIAL_LINKS = [
+        { href: 'https://weibo.com/u/7822135530', title: 'Weibo', icon: 'fab fa-weibo' },
+        { href: 'https://mp.weixin.qq.com/s/4kNCS-z1ISjhzN9l_gPppA', title: 'WeChat', icon: 'fab fa-weixin' },
+        { href: 'https://www.douyin.com/user/MS4wLjABAAAASI_A4qRxl4_qRsqXSEQ-MmYTEQxgWa0QbR-hhTGfYvo', title: 'Douyin', icon: 'fab fa-tiktok' },
+        { href: 'https://space.bilibili.com/398023708?spm_id_from=333.337.search-card.all.click', title: 'Bilibili', icon: 'fab fa-bilibili' }
+    ];
+
+    /* 页脚站内快速导航：hash 链接在子页面回首页对应锚点，html 页面根目录同级 */
+    var FOOTER_LINKS = [
+        { key: 'nav.about', label: '关于我们', href: '#about' },
+        { key: 'nav.cars', label: '赛车展示', href: '#car' },
+        { key: 'footer.ef26Link', label: 'E-Future 26 电车', href: 'EF26_detail.html' },
+        { key: 'footer.af26Link', label: 'A-Future 26 无人车', href: 'AF26_detail.html' },
+        { key: 'nav.team', label: '管理团队', href: 'team.html' },
+        { key: 'nav.sponsors', label: '合作伙伴', href: 'sponsor.html' },
+        { key: 'nav.contact', label: '联系我们', href: 'contactus.html' }
+    ];
+
+    /* 6 辆车的元数据（详情页跨车型快速导航用） */
+    var CARS = {
+        EF26: { id: 'EF26', name: 'E-Future 26', year: '2026', type: 'ev', url: 'EF26_detail.html', sibling: 'AF26', prevGen: 'EF25', nextGen: null },
+        AF26: { id: 'AF26', name: 'A-Future 26', year: '2026', type: 'av', url: 'AF26_detail.html', sibling: 'EF26', prevGen: 'AF25', nextGen: null },
+        EF25: { id: 'EF25', name: 'E-Future 25', year: '2025', type: 'ev', url: 'EF25_detail.html', sibling: 'AF25', prevGen: 'EF24', nextGen: 'EF26' },
+        AF25: { id: 'AF25', name: 'A-Future 25', year: '2025', type: 'av', url: 'AF25_detail.html', sibling: 'EF25', prevGen: 'AF24', nextGen: 'AF26' },
+        EF24: { id: 'EF24', name: 'E-Future 24', year: '2024', type: 'ev', url: 'EF24_detail.html', sibling: 'AF24', prevGen: null, nextGen: 'EF25' },
+        AF24: { id: 'AF24', name: 'A-Future 24', year: '2024', type: 'av', url: 'AF24_detail.html', sibling: 'EF24', prevGen: null, nextGen: 'AF25' }
+    };
+    var CAR_ORDER = ['EF26', 'AF26', 'EF25', 'AF25', 'EF24', 'AF24'];
+
+    function typeKey(car) {
+        return car && car.type === 'av' ? 'detail.switcher.typeAv' : 'detail.switcher.typeEv';
+    }
+
+    function typeClass(car) {
+        return car && car.type === 'av' ? 'is-av' : 'is-ev';
+    }
+
+    function buildSocialLinks() {
+        var html = '<div class="social-links">';
+        SOCIAL_LINKS.forEach(function (item) {
+            html += '<a href="' + item.href + '" target="_blank" rel="noopener" title="' + item.title + '" aria-label="' + item.title + '"><i class="' + item.icon + '"></i></a>';
+        });
+        html += '</div>';
+        return html;
+    }
+
+    /* ---------- 页脚：品牌 / 站内导航 / 联系与社媒 三栏 ---------- */
+    function buildFooter(isHomePage) {
+        var base = isHomePage ? '' : '/';
         var html = '';
         html += '<footer>';
         html += '<div class="container">';
-        html += '<div class="social-links">';
-        html += '<a href="https://weibo.com/u/7822135530" target="_blank" title="Weibo"><i class="fab fa-weibo"></i></a>';
-        html += '<a href="https://mp.weixin.qq.com/s/4kNCS-z1ISjhzN9l_gPppA" target="_blank" title="WeChat"><i class="fab fa-weixin"></i></a>';
-        html += '<a href="https://www.douyin.com/user/MS4wLjABAAAASI_A4qRxl4_qRsqXSEQ-MmYTEQxgWa0QbR-hhTGfYvo" target="_blank" title="Douyin"><i class="fab fa-tiktok"></i></a>';
-        html += '<a href="https://space.bilibili.com/398023708?spm_id_from=333.337.search-card.all.click" target="_blank" title="Bilibili"><i class="fab fa-bilibili"></i></a>';
+        html += '<div class="footer-grid">';
+
+        /* 第一栏：品牌与学院归属 */
+        html += '<div class="footer-brand">';
+        html += '<img src="image/logo/logo.png" alt="Formax" class="footer-logo" width="770" height="149" data-i18n-alt="common.logoAlt">';
+        html += '<p class="footer-affiliation" data-i18n="footer.affiliation">华南理工大学 · 机械与汽车工程学院 / 吴贤铭智能工程学院</p>';
+        html += '<p class="footer-slogan" data-i18n="footer.slogan">敢拼敢赢，精益求精</p>';
         html += '</div>';
+
+        /* 第二栏：站内快速导航 */
+        html += '<div class="footer-nav">';
+        html += '<h4 data-i18n="footer.quickLinks">快速导航</h4>';
+        html += '<nav class="footer-nav-links">';
+        FOOTER_LINKS.forEach(function (item) {
+            html += '<a href="' + base + item.href + '" data-i18n="' + item.key + '">' + item.label + '</a>';
+        });
+        html += '</nav>';
+        html += '</div>';
+
+        /* 第三栏：基地地址、官方邮箱与社媒矩阵 */
+        html += '<div class="footer-contact">';
+        html += '<h4 data-i18n="footer.contactTitle">联系与关注</h4>';
+        html += '<p class="footer-meta"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.address">广州市天河区华南理工大学（五山校区）汽车科技大楼 1 楼</span></p>';
+        html += '<p class="footer-meta"><i class="fas fa-envelope"></i> <a href="mailto:formax@scutracing.com">formax@scutracing.com</a></p>';
+        html += buildSocialLinks();
+        html += '</div>';
+
+        html += '</div>';
+        html += '<div class="footer-bottom">';
         html += '<p><span data-i18n="footer.copyright">&copy; 2009-2026 Formax Racing</span> <span data-i18n="footer.rights">All rights reserved.</span></p>';
+        html += '</div>';
         html += '</div>';
         html += '</footer>';
         return html;
+    }
+
+    /* ---------- 详情页跨车型快速导航 ---------- */
+
+    /* 当前车辆：优先取传入 id，其次按 pathname（EF26_detail.html…），最后按页面标题兜底 */
+    function detectCarId() {
+        var path = '';
+        try { path = decodeURIComponent(window.location.pathname || ''); } catch (e) { path = window.location.pathname || ''; }
+        var m = path.match(/([AE])F(2[4-6])_detail\.html?$/i);
+        if (m) {
+            var id = m[1].toUpperCase() + 'F' + m[2];
+            if (CARS[id]) return id;
+        }
+        var t = (document.title || '').match(/([AE])[-\s]?Future\s*(2[4-6])/i);
+        if (t) {
+            var tid = t[1].toUpperCase() + 'F' + t[2];
+            if (CARS[tid]) return tid;
+        }
+        return null;
+    }
+
+    function buildSwitcherCard(labelKey, labelText, car) {
+        if (!car) return '';
+        var html = '';
+        html += '<a class="car-switcher-card ' + typeClass(car) + '" href="' + car.url + '">';
+        html += '<span class="car-switcher-label" data-i18n="' + labelKey + '">' + labelText + '</span>';
+        html += '<span class="car-switcher-name">' + car.name + '</span>';
+        html += '<span class="car-switcher-meta">';
+        html += '<span class="car-switcher-tag" data-i18n="' + typeKey(car) + '">' + (car.type === 'av' ? '无人车' : '电车') + '</span>';
+        html += '<span class="car-switcher-year">' + car.year + '</span>';
+        html += '</span>';
+        html += '</a>';
+        return html;
+    }
+
+    function buildCarSwitcher(currentId) {
+        var car = CARS[currentId];
+        if (!car) return '';
+        var sibling = CARS[car.sibling] || null;
+        var prevGen = car.prevGen ? CARS[car.prevGen] : null;
+        var nextGen = car.nextGen ? CARS[car.nextGen] : null;
+
+        var html = '';
+        html += '<section class="car-switcher" aria-label="Car navigation">';
+        html += '<h2 class="car-switcher-title" data-i18n="detail.switcher.title">跨车型快速导航</h2>';
+        html += '<div class="car-switcher-links">';
+
+        if (sibling) {
+            var sibKey = sibling.type === 'av' ? 'detail.switcher.sameSeasonAv' : 'detail.switcher.sameSeasonEv';
+            var sibText = sibling.type === 'av' ? '同赛季无人车' : '同赛季电车';
+            html += buildSwitcherCard(sibKey, sibText, sibling);
+        }
+        html += buildSwitcherCard('detail.switcher.prevGen', '上一代赛车', prevGen);
+        html += buildSwitcherCard('detail.switcher.nextGen', '下一代赛车', nextGen);
+
+        html += '</div>';
+        html += '<div class="car-switcher-all">';
+        html += '<span class="car-switcher-all-label" data-i18n="detail.switcher.allCars">全部车型</span>';
+        html += '<div class="car-switcher-pills">';
+        CAR_ORDER.forEach(function (id) {
+            var item = CARS[id];
+            var isCurrent = id === currentId;
+            html += '<a class="car-switcher-pill ' + typeClass(item) + (isCurrent ? ' is-current' : '') + '" href="' + item.url + '"'
+                + (isCurrent ? ' aria-current="page"' : '') + '>'
+                + '<span class="pill-id">' + item.id + '</span>'
+                + '<span class="pill-year">' + item.year + '</span>'
+                + '</a>';
+        });
+        html += '</div>';
+        html += '</div>';
+        html += '</section>';
+        return html;
+    }
+
+    function renderCarSwitcher(currentCarId) {
+        var id = currentCarId || detectCarId();
+        if (!id || !CARS[id]) return false;
+        /* 只在 6 个赛车详情页注入（具备详情页结构） */
+        var awards = document.querySelector('.awards-section');
+        if (!awards && !document.querySelector('.car-detail-header')) return false;
+        if (document.querySelector('.car-switcher')) return false;
+
+        var container = (awards && awards.parentElement && awards.parentElement.classList.contains('container'))
+            ? awards.parentElement
+            : document.querySelector('.container');
+        if (!container) return false;
+
+        var wrapper = document.createElement('div');
+        wrapper.innerHTML = buildCarSwitcher(id);
+        var node = wrapper.firstChild;
+        if (!node) return false;
+        if (awards && awards.parentNode === container) {
+            container.insertBefore(node, awards.nextSibling);
+        } else {
+            container.appendChild(node);
+        }
+        return true;
     }
 
     return {
@@ -73,8 +243,8 @@ var Components = (function () {
             placeholder.outerHTML = navHtml;
         },
 
-        injectFooter: function () {
-            var footerHtml = buildFooter();
+        injectFooter: function (isHomePage) {
+            var footerHtml = buildFooter(isHomePage === true);
             var body = document.body;
             var placeholder = document.getElementById('footer-placeholder') || document.createElement('div');
             if (!placeholder.id) {
@@ -84,9 +254,15 @@ var Components = (function () {
             placeholder.outerHTML = footerHtml;
         },
 
+        /* 详情页跨车型快速导航：传 id 则强制渲染，否则按当前页面自动识别 6 辆车之一 */
+        injectCarSwitcher: function (currentCarId) {
+            return renderCarSwitcher(currentCarId);
+        },
+
         injectAll: function (isHomePage) {
             this.injectHeader(isHomePage);
-            this.injectFooter();
+            this.injectFooter(isHomePage);
+            this.injectCarSwitcher();
         }
     };
 })();

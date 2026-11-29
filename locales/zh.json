@@ -30,7 +30,14 @@
     },
     "footer": {
         "copyright": "© 2009-2026 Formax方程式赛车队",
-        "rights": "保留所有解释权利"
+        "rights": "保留所有解释权利",
+        "affiliation": "华南理工大学 · 机械与汽车工程学院 / 吴贤铭智能工程学院",
+        "slogan": "敢拼敢赢，精益求精",
+        "quickLinks": "快速导航",
+        "contactTitle": "联系与关注",
+        "address": "广州市天河区华南理工大学（五山校区）汽车科技大楼 1 楼",
+        "ef26Link": "E-Future 26 电车",
+        "af26Link": "A-Future 26 无人车"
     },
     "index": {
         "pageTitle": "Formax方程式赛车队",
@@ -330,6 +337,16 @@
             "sensor": "传感器",
             "ins": "惯性导航",
             "ratedEnergy": "额定电量"
+        },
+        "switcher": {
+            "title": "跨车型快速导航",
+            "sameSeasonEv": "同赛季电车",
+            "sameSeasonAv": "同赛季无人车",
+            "prevGen": "上一代赛车",
+            "nextGen": "下一代赛车",
+            "allCars": "全部车型",
+            "typeEv": "电车",
+            "typeAv": "无人车"
         },
         "AF24": {
             "pageTitle": "A-Future24 赛车详情 - Formax方程式赛车队",
