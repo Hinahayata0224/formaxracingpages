@@ -20,11 +20,16 @@
  *     已经补好的 title_en 在重跑时不会被抹掉。
  *   - 封面下载到 image/race/day{N}-{ev|av}.jpg，再转 560px 宽 webp：
  *     cwebp → python + Pillow → ffmpeg 依次尝试（CI 装了 cwebp；本地 Windows 没装也能出 webp）。
+ *   - 合集必须翻页：接口默认只回最新 10 篇，且顺序是「新 → 旧」，所以 count=10 时
+ *     2026 赛季恰好停在 DAY 4（DAY 0×2 + DAY 1~4×2 = 10 篇），DAY 5 / DAY 6 被截断。
+ *     现在统一走 tools/lib/wechat-album.mjs 的 fetchAlbumAll()，按
+ *     begin_msgid / begin_itemidx 翻页到 continue_flag=0，拿到合集全部文章。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { fetchAlbumAll } from './lib/wechat-album.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'race-days.json');
@@ -70,6 +75,8 @@ const PHRASE_EN = {
   颁奖典礼: 'Awards Ceremony',
   颁奖: 'Awards Ceremony',
   操控性测试: 'Handling Test',
+  有人操纵性测试: 'Manned Handling Test',
+  操纵性测试: 'Handling Test',
   侧倾测试: 'Tilt Test',
   淋雨检: 'Rain Test',
   无人检: 'Driverless Inspection',
@@ -80,6 +87,16 @@ const PHRASE_EN = {
   报告: 'Reports',
   检测: 'Inspection',
   注册: 'Registration',
+};
+
+/**
+ * 整条短语本身就是一句口号/成语（如 2026 DAY 6 的「尽我所能，敬我所不能」）时，
+ * 按「·」拆片段查 PHRASE_EN 必然查空，只能用整句对应表兜底。
+ * key = 标题去掉「FSEC DAY N丨」之后的 short 原文。
+ */
+const SHORT_EN = {
+  '尽我所能，敬我所不能': 'Giving Our All, Respecting Every Limit',
+  '功不唐捐，玉汝于成': 'No Effort in Vain, Refined by Trials',
 };
 
 function parseArgs(argv) {
@@ -104,13 +121,6 @@ const yearOf = (date) => {
   const m = /^(\d{4})-/.exec(String(date || ''));
   return m ? m[1] : '';
 };
-
-async function fetchJson(url) {
-  const resp = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!resp.ok) throw new Error('HTTP ' + resp.status + ' ' + url);
-  const text = await resp.text();
-  try { return JSON.parse(text); } catch { throw new Error('接口未返回 JSON（可能被风控）'); }
-}
 
 const binCache = new Map();
 /** 探测命令是否可用（ENOENT 时 spawnSync 返回 error） */
@@ -184,17 +194,33 @@ function normalizeTitle(title) {
   return String(title || '').replace(/&amp;/g, '&').trim();
 }
 
+/**
+ * 判定这篇是电车（FSEC / ev）还是无人车（FSAC / av）。
+ * 优先看标题开头的车型前缀（最可靠）；标题里两车都出现且开头没有前缀时返回 null，
+ * 宁可不收也不要把一篇文章错记进另一辆车的格子。
+ */
+function detectCar(title) {
+  const lead = /^\s*FS([EA])C\b/i.exec(title);
+  if (lead) return lead[1].toUpperCase() === 'E' ? 'ev' : 'av';
+  const ev = /FSEC/i.test(title);
+  const av = /FSAC/i.test(title);
+  if (ev && !av) return 'ev';
+  if (av && !ev) return 'av';
+  return null;
+}
+
 function parseArticle(item) {
   const title = normalizeTitle(item.title);
-  const car = /FSEC/i.test(title) ? 'ev' : (/FSAC/i.test(title) ? 'av' : null);
+  const car = detectCar(title);
   const dayMatch = /DAY\s*(\d+)/i.exec(title);
-  const short = title.replace(/^FS(E|A)C\s*DAY\s*\d+\s*[丨|｜]\s*/i, '').trim();
+  // 前缀写法兼容：「FSEC DAY 5丨」「FSAC DAY5 | 」「FSEC Day 6 | 」等
+  const short = title.replace(/^FS[EA]C\s*DAY\s*\d+\s*[丨|｜]\s*/i, '').trim();
   return {
-    day: dayMatch ? Number(dayMatch[1]) : 0,
+    day: dayMatch ? Number(dayMatch[1]) : null, // null = 标题里没有 DAY N；0 = DAY 0（赛前启幕/集结）
     car,
     date: item.create_time ? fmtDate(item.create_time) : '',
     title,
-    short,
+    short: short || title,
     cover: (item.cover_img_1_1 || '').replace(/\/(0|300)$/, '/640'),
     url: String(item.url || '').replace(/^http:/, 'https:').replace(/#rd$/, ''),
     key: item.msgid + ':' + item.itemidx,
@@ -212,7 +238,10 @@ function suggestTitleEn(short) {
   if (!parts.length) return '';
   const en = parts.map((p) => PHRASE_EN[p]);
   if (en.some((x) => !x)) return '';
-  return [...new Set(en)].join(', ');
+  const uniq = [...new Set(en)];
+  if (uniq.length === 1) return uniq[0];
+  // 两个及以上用「A, B & C」——和人工补的 "Brake Test & Acceleration" 风格一致
+  return uniq.slice(0, -1).join(', ') + ' & ' + uniq[uniq.length - 1];
 }
 
 /** 写盘时统一字段顺序，并丢掉内部临时字段 */
@@ -247,16 +276,17 @@ async function main() {
     : { days: [] };
   const existingDays = Array.isArray(existing.days) ? existing.days : [];
 
-  const api = `https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=${encodeURIComponent(biz)}&album_id=${albumId}&f=json`;
-  const json = await fetchJson(api);
-  if (json.base_resp && json.base_resp.ret !== 0) throw new Error('合集接口 ret=' + json.base_resp.ret);
-  const list = (json.getalbum_resp && json.getalbum_resp.article_list) || [];
-  console.log(`合集返回 ${list.length} 篇`);
+  // 合集必须翻页：接口默认只回最新 10 篇（2026 赛季恰好停在 DAY 4），且 count 上限 20
+  console.log(`抓取合集 ${albumId}（自动翻页）…`);
+  const { articles: list, articleCount, pages } = await fetchAlbumAll({ biz, albumId });
+  console.log(`合集共 ${articleCount == null ? '?' : articleCount} 篇，翻 ${pages} 页拿到 ${list.length} 篇`);
 
   const articles = [];
   for (const raw of list) {
     const it = parseArticle(raw);
-    if (!it.car || !it.day) { console.log('  跳过（无法识别车型/天数）：' + it.title); continue; }
+    if (!it.car) { console.log(`  跳过（无法判定车型，标题里 FSEC/FSAC 缺失或同时出现）：${it.title}`); continue; }
+    if (it.day == null) { console.log(`  跳过（标题里没有 DAY N）：${it.title}`); continue; }
+    if (it.day === 0) { console.log(`  跳过（DAY 0 赛前启幕/集结，不是比赛日）：${it.title}`); continue; }
     if (!yearOf(it.date)) { console.log('  跳过（缺少有效日期）：' + it.title); continue; }
     articles.push(it);
   }
@@ -292,11 +322,13 @@ async function main() {
     const prev = day[it.car];
     const sameArticle = !!prev && prev.key === it.key;
 
-    // title_en：同 key 或同短语时继承已有的（重跑不会把补好的英文标题冲掉），否则用短语表兜底
+    // title_en：同 key 或同短语时继承已有的（重跑不会把补好的英文标题冲掉），
+    // 否则先查整句口号表 SHORT_EN，再用短语表拼接兜底
     const inherited = prev && prev.title_en && (prev.key === it.key || prev.short === it.short)
       ? prev.title_en
       : '';
-    const titleEn = inherited || suggestTitleEn(it.short);
+    const titleEn = inherited || SHORT_EN[it.short] || suggestTitleEn(it.short);
+    if (!titleEn) console.log(`  ⚠ DAY ${it.day} ${it.car} 没能自动生成 title_en，请手工补：${it.title}`);
 
     const record = {
       title: it.title,

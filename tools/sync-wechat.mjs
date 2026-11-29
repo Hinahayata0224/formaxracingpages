@@ -11,11 +11,15 @@
  * 说明：
  *   - 合集接口是公众号页面自带的 JSON 端点，无需登录、无需 cookie：
  *     https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=<biz>&album_id=<id>&f=json
+ *   - 接口默认只回最新 10 篇且按「新→旧」排，count 上限 20；合集超过 10 篇必须翻页，
+ *     所以这里统一走 tools/lib/wechat-album.mjs 的 fetchAlbumAll()（按 begin_msgid/begin_itemidx
+ *     翻到 continue_flag=0），否则早期文章会被静默丢掉。
  *   - 只能抓到「被加入该合集」的文章；不带合集的账号抓不到历史列表。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchAlbumAll } from './lib/wechat-album.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NEWS_FILE = path.join(ROOT, 'data', 'news.json');
@@ -90,12 +94,8 @@ async function fetchArticle(url) {
 }
 
 async function fetchAlbum(biz, albumId) {
-  const api = `https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=${encodeURIComponent(biz)}&album_id=${encodeURIComponent(albumId)}&f=json`;
-  const raw = await fetchText(api);
-  let json;
-  try { json = JSON.parse(raw); } catch { throw new Error('合集接口未返回 JSON（可能被风控）'); }
-  if (json.base_resp && json.base_resp.ret !== 0) throw new Error('合集接口返回 ret=' + json.base_resp.ret);
-  const list = (json.getalbum_resp && json.getalbum_resp.article_list) || [];
+  const { articles: list, articleCount, pages } = await fetchAlbumAll({ biz, albumId });
+  console.log(`合集共 ${articleCount == null ? '?' : articleCount} 篇，翻 ${pages} 页拿到 ${list.length} 篇`);
   return list.map((it) => ({
     title: decodeHtml(it.title || '').trim(),
     date: it.create_time ? toDateSh(it.create_time) : '',

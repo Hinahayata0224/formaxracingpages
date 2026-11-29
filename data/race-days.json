@@ -3,6 +3,54 @@
   "source": "3561905531105263626",
   "days": [
     {
+      "date": "2026-11-25",
+      "day": 6,
+      "ev": {
+        "title": "FSEC DAY 6丨尽我所能，敬我所不能",
+        "short": "尽我所能，敬我所不能",
+        "title_en": "Giving Our All, Respecting Every Limit",
+        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/w2g5UjUJzpMIxcZpgDS4nh2WLbiaIy4nEQl9kBz3q5falA2mMQicickKhLTAYeC3pFBO9Y30xFDduib9G4nn06Fscfpic04rias8hDomn3o5ic2bQ0/640",
+        "local": "image/race/day6-ev.webp",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119611&idx=2&sn=90d40177e32170f1f976c5221e0e612f&chksm=80d063ddb7a7eacbdeb43e9574fe0eb4ec207c30611b1feb660414b19bc538ba58044fdb083b",
+        "key": "2652119611:2",
+        "date": "2026-11-25"
+      },
+      "av": {
+        "title": "FSAC DAY 6丨功不唐捐，玉汝于成",
+        "short": "功不唐捐，玉汝于成",
+        "title_en": "No Effort in Vain, Refined by Trials",
+        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/w2g5UjUJzpPanngToIpoZg1bos5icRA9miaBRHzra4MIAP6aNcBHsKQ2cYbrY6lHdB6Tn5gibiaq1yf8micictLo6aDx1fop7YNeNUoXOgnsyxjLM/640",
+        "local": "image/race/day6-av.webp",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119611&idx=1&sn=ad5052c0bdd4a82d02534d538602c8cf&chksm=80d063ddb7a7eacbdc2d5bfb70ba10dbcbe6e9e2925d4f7931306672eb2613068ac1c6614941",
+        "key": "2652119611:1",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "day": 5,
+      "ev": {
+        "title": "FSEC DAY 5丨直线加速&高速避障&颁奖典礼",
+        "short": "直线加速&高速避障&颁奖典礼",
+        "title_en": "Acceleration, High-Speed Avoidance & Awards Ceremony",
+        "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/w2g5UjUJzpOFCY2ibNS9R2TxCWOXG0tpHAjuTXR9D3Y7kUgIkeKX4v92j1thu46iam5KDFvw52fEE87sD7QDRBHjiaiapibvwTKFeevrjLBNU698/640",
+        "local": "image/race/day5-ev.webp",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119559&idx=1&sn=18af2cf62755c161a9cadad7ce3553e6&chksm=80d063e1b7a7eaf70fe734271eeec81992d3ce0314b27392a708d2a1453152171027f85771a5",
+        "key": "2652119559:1",
+        "date": "2026-11-22"
+      },
+      "av": {
+        "title": "FSAC DAY 5丨有人操纵性测试&八字绕环&颁奖典礼",
+        "short": "有人操纵性测试&八字绕环&颁奖典礼",
+        "title_en": "Manned Handling Test, Figure-Eight & Awards Ceremony",
+        "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/w2g5UjUJzpPDRemUUdgUqIfj9XIxuwVpbicIC57xics7D6cqe0ZcCwzA5hYUnPnt14No6a05ZUZdT1k7ftdC8WR8y1ctqDh66kxfibxmkn6GkU/640",
+        "local": "image/race/day5-av.webp",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzAwNDExMDQ3Mw==&mid=2652119559&idx=2&sn=ddd8b9eb3de1fd2d569dd0ce4841911e&chksm=80d063e1b7a7eaf7bc9d1dd2588f63b064df57d26cac83e3f16cae3a451ef2064bab402b952c",
+        "key": "2652119559:2",
+        "date": "2026-11-22"
+      }
+    },
+    {
       "date": "2026-11-21",
       "day": 4,
       "ev": {

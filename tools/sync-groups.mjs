@@ -10,16 +10,18 @@
  *   - 页面上的 8 张分组卡片带 data-group="elec|aero|chassis|driverless|marketing|secretary|qc|driver"
  *   - js/groups.js 在页面加载时读 data/groups.json 覆盖卡片链接
  *   - 合集里没有的组保持原链接不变
+ *   - 合集必须翻页（接口默认只回最新 10 篇、按「新→旧」排）：走 tools/lib/wechat-album.mjs，
+ *     否则合集一旦超过 10 篇，较早的组会被静默漏掉。当前招新合集 9 篇，暂未触发。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchAlbumAll } from './lib/wechat-album.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = path.join(ROOT, 'data', 'groups.json');
 const CONFIG_FILE = path.join(ROOT, 'data', 'wechat.json');
 const ALBUM = '3425816951120019456'; // 招新合集
-const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
 const args = process.argv.slice(2).reduce((acc, a) => {
   if (a.startsWith('--')) acc[a.slice(2)] = true;
@@ -48,13 +50,8 @@ async function main() {
     if (cfg.biz) biz = cfg.biz;
   }
 
-  const api = `https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=${encodeURIComponent(biz)}&album_id=${ALBUM}&f=json`;
-  const resp = await fetch(api, { headers: { 'User-Agent': UA } });
-  if (!resp.ok) throw new Error('HTTP ' + resp.status);
-  const json = await resp.json();
-  if (json.base_resp && json.base_resp.ret !== 0) throw new Error('合集接口 ret=' + json.base_resp.ret);
-  const list = (json.getalbum_resp && json.getalbum_resp.article_list) || [];
-  console.log(`招新合集返回 ${list.length} 篇`);
+  const { articles: list, articleCount, pages } = await fetchAlbumAll({ biz, albumId: ALBUM });
+  console.log(`招新合集共 ${articleCount == null ? '?' : articleCount} 篇，翻 ${pages} 页拿到 ${list.length} 篇`);
 
   const data = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { items: {} };
   const items = data.items || {};
