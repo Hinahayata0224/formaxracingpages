@@ -41,6 +41,29 @@ const fmtDate = (ts) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
 }).format(new Date(Number(ts) * 1000));
 
+/* B 站风控：机房 IP 直接打 API 会 412，先访问首页拿 buvid3 等 cookie */
+let BILI_COOKIE = '';
+async function ensureBiliCookie(force) {
+  if (BILI_COOKIE && !force) return;
+  try {
+    const r = await fetch('https://www.bilibili.com/', {
+      headers: { 'User-Agent': UA, 'Accept-Language': 'zh-CN,zh;q=0.9' },
+    });
+    const list = typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : [];
+    const want = ['buvid3', 'buvid4', 'b_nut', '_uuid'];
+    const parts = [];
+    for (const c of list) {
+      const kv = String(c).split(';')[0];
+      const name = kv.split('=')[0];
+      if (want.includes(name)) parts.push(kv);
+    }
+    BILI_COOKIE = parts.join('; ');
+    if (!BILI_COOKIE) console.warn('  ⚠ 未取到 B 站 cookie，继续尝试请求 API');
+  } catch (e) {
+    console.warn('  ⚠ 获取 B 站 cookie 失败：' + e.message);
+  }
+}
+
 function fmtDuration(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
   const h = Math.floor(s / 3600);
@@ -52,9 +75,22 @@ function fmtDuration(sec) {
 
 async function fetchBiliView(bvid) {
   const url = `https://api.bilibili.com/x/web-interface/view?bvid=${encodeURIComponent(bvid)}`;
-  const resp = await fetch(url, {
-    headers: { 'User-Agent': UA, 'Referer': 'https://www.bilibili.com/' },
-  });
+  // 先用首页拿 buvid3 等 cookie：机房 IP 直接请求 API 会被 412 风控
+  await ensureBiliCookie();
+  const headers = {
+    'User-Agent': UA,
+    'Referer': 'https://www.bilibili.com/',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'zh-CN,zh;q=0.9',
+  };
+  if (BILI_COOKIE) headers.Cookie = BILI_COOKIE;
+  let resp = await fetch(url, { headers });
+  if (resp.status === 412) {
+    BILI_COOKIE = '';
+    await ensureBiliCookie(true);
+    if (BILI_COOKIE) headers.Cookie = BILI_COOKIE;
+    resp = await fetch(url, { headers });
+  }
   if (!resp.ok) throw new Error(`HTTP ${resp.status} (${bvid})`);
   const json = await resp.json();
   if (json.code !== 0 || !json.data) {
