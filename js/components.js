@@ -108,7 +108,7 @@ var Components = (function () {
         /* 第一栏：品牌与学院归属 */
         html += '<div class="footer-brand">';
         html += '<img src="image/logo/logo.png" alt="Formax" class="footer-logo" width="770" height="149" data-i18n-alt="common.logoAlt">';
-        html += '<p class="footer-affiliation" data-i18n="footer.affiliation">华南理工大学 · 机械与汽车工程学院 / 吴贤铭智能工程学院</p>';
+        html += '<img src="image/logo/scut-smae-white.png" alt="华南理工大学机械与汽车工程学院" class="footer-college-logo" width="1280" height="248" loading="lazy" decoding="async" data-i18n-alt="footer.affiliation">';
         html += '<p class="footer-slogan" data-i18n="footer.slogan">敢拼敢赢，精益求精</p>';
         html += '</div>';
 
@@ -125,7 +125,7 @@ var Components = (function () {
         /* 第三栏：基地地址、官方邮箱与社媒矩阵 */
         html += '<div class="footer-contact">';
         html += '<h4 data-i18n="footer.contactTitle">联系与关注</h4>';
-        html += '<p class="footer-meta"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.address">广州市天河区华南理工大学（五山校区）汽车科技大楼 1 楼</span></p>';
+        html += '<p class="footer-meta"><i class="fas fa-map-marker-alt"></i> <span data-i18n-html="footer.address">广州市天河区华南理工大学（五山校区）<br>汽车科技大楼 1 楼</span></p>';
         html += '<p class="footer-meta"><i class="fas fa-envelope"></i> <a href="mailto:formax@scutracing.com">formax@scutracing.com</a></p>';
         html += buildSocialLinks();
         html += '</div>';

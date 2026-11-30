@@ -595,10 +595,24 @@ footer {
 
 .footer-brand .footer-logo {
     display: block;
-    height: 46px;
+    height: 44px;
     width: auto;
     max-width: 220px;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1rem;
+}
+
+.footer-brand .footer-college-logo {
+    display: block;
+    height: 48px;
+    width: auto;
+    max-width: min(100%, 275px);
+    object-fit: contain;
+    opacity: 0.92;
+    transition: opacity 0.25s ease;
+}
+
+.footer-brand .footer-college-logo:hover {
+    opacity: 1;
 }
 
 .footer-affiliation {
@@ -610,7 +624,7 @@ footer {
 
 .footer-slogan {
     display: inline-block;
-    margin-top: 0.9rem;
+    margin-top: 1.05rem;
     padding-left: 0.75rem;
     border-left: 2px solid var(--primary-color);
     font-size: 0.92rem;
