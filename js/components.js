@@ -66,14 +66,19 @@ var Components = (function () {
 
     /* 6 辆车的元数据（详情页跨车型快速导航用） */
     var CARS = {
-        EF26: { id: 'EF26', name: 'E-Future 26', year: '2026', type: 'ev', url: 'EF26_detail.html', sibling: 'AF26', prevGen: 'EF25', nextGen: null },
-        AF26: { id: 'AF26', name: 'A-Future 26', year: '2026', type: 'av', url: 'AF26_detail.html', sibling: 'EF26', prevGen: 'AF25', nextGen: null },
-        EF25: { id: 'EF25', name: 'E-Future 25', year: '2025', type: 'ev', url: 'EF25_detail.html', sibling: 'AF25', prevGen: 'EF24', nextGen: 'EF26' },
-        AF25: { id: 'AF25', name: 'A-Future 25', year: '2025', type: 'av', url: 'AF25_detail.html', sibling: 'EF25', prevGen: 'AF24', nextGen: 'AF26' },
-        EF24: { id: 'EF24', name: 'E-Future 24', year: '2024', type: 'ev', url: 'EF24_detail.html', sibling: 'AF24', prevGen: null, nextGen: 'EF25' },
-        AF24: { id: 'AF24', name: 'A-Future 24', year: '2024', type: 'av', url: 'AF24_detail.html', sibling: 'EF24', prevGen: null, nextGen: 'AF25' }
+        EF26: { id: 'EF26', code: 'E04', name: 'E-Future 26', year: '2026', type: 'ev', url: 'EF26_detail.html', thumb: 'image/vehicle/EF26.webp', sibling: 'AF26', prevGen: 'EF25', nextGen: null },
+        AF26: { id: 'AF26', code: 'A04', name: 'A-Future 26', year: '2026', type: 'av', url: 'AF26_detail.html', thumb: 'image/vehicle/AF26.webp', sibling: 'EF26', prevGen: 'AF25', nextGen: null },
+        EF25: { id: 'EF25', code: 'E14', name: 'E-Future 25', year: '2025', type: 'ev', url: 'EF25_detail.html', thumb: 'image/vehicle/EF25.webp', sibling: 'AF25', prevGen: 'EF24', nextGen: 'EF26' },
+        AF25: { id: 'AF25', code: 'A03', name: 'A-Future 25', year: '2025', type: 'av', url: 'AF25_detail.html', thumb: 'image/vehicle/AF25.webp', sibling: 'EF25', prevGen: 'AF24', nextGen: 'AF26' },
+        EF24: { id: 'EF24', code: 'E18', name: 'E-Future 24', year: '2024', type: 'ev', url: 'EF24_detail.html', thumb: 'image/vehicle/EF24.webp', sibling: 'AF24', prevGen: null, nextGen: 'EF25' },
+        AF24: { id: 'AF24', code: 'A04', name: 'A-Future 24', year: '2024', type: 'av', url: 'AF24_detail.html', thumb: 'image/vehicle/AF24.webp', sibling: 'EF24', prevGen: null, nextGen: 'AF25' }
     };
     var CAR_ORDER = ['EF26', 'AF26', 'EF25', 'AF25', 'EF24', 'AF24'];
+    var CAR_SEASONS = [
+        { year: '2026', cars: ['EF26', 'AF26'] },
+        { year: '2025', cars: ['EF25', 'AF25'] },
+        { year: '2024', cars: ['EF24', 'AF24'] }
+    ];
 
     function typeKey(car) {
         return car && car.type === 'av' ? 'detail.switcher.typeAv' : 'detail.switcher.typeEv';
@@ -157,12 +162,16 @@ var Components = (function () {
         if (!car) return '';
         var html = '';
         html += '<a class="car-switcher-card ' + typeClass(car) + '" href="' + car.url + '">';
+        html += '<div class="car-switcher-thumb"><img src="' + car.thumb + '" alt="' + car.name + '" width="300" height="200" loading="lazy" decoding="async"></div>';
+        html += '<div class="car-switcher-body">';
         html += '<span class="car-switcher-label" data-i18n="' + labelKey + '">' + labelText + '</span>';
-        html += '<span class="car-switcher-name">' + car.name + '</span>';
+        html += '<strong class="car-switcher-name">' + car.name + '</strong>';
         html += '<span class="car-switcher-meta">';
         html += '<span class="car-switcher-tag" data-i18n="' + typeKey(car) + '">' + (car.type === 'av' ? '无人车' : '电车') + '</span>';
         html += '<span class="car-switcher-year">' + car.year + '</span>';
         html += '</span>';
+        html += '</div>';
+        html += '<span class="car-switcher-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>';
         html += '</a>';
         return html;
     }
@@ -176,9 +185,29 @@ var Components = (function () {
 
         var html = '';
         html += '<section class="car-switcher" aria-label="Car navigation">';
-        html += '<h2 class="car-switcher-title" data-i18n="detail.switcher.title">跨车型快速导航</h2>';
-        html += '<div class="car-switcher-links">';
+        html += '<div class="car-switcher-head">';
+        html += '<h2 class="car-switcher-title" data-i18n="detail.switcher.title">探索其他赛车</h2>';
+        html += '<div class="car-switcher-all">';
+        html += '<span class="car-switcher-all-label" data-i18n="detail.switcher.allCars">全部车型</span>';
+        html += '<div class="car-switcher-seasons">';
+        CAR_SEASONS.forEach(function (group) {
+            html += '<div class="car-switcher-season">';
+            html += '<span class="season-badge">' + group.year + '</span>';
+            group.cars.forEach(function (id) {
+                var item = CARS[id];
+                var isCurrent = id === currentId;
+                html += '<a class="car-switcher-pill ' + typeClass(item) + (isCurrent ? ' is-current' : '') + '" href="' + item.url + '"'
+                    + (isCurrent ? ' aria-current="page"' : '') + '>'
+                    + '<span class="pill-id">' + item.id + '</span>'
+                    + '</a>';
+            });
+            html += '</div>';
+        });
+        html += '</div>';
+        html += '</div>';
+        html += '</div>';
 
+        html += '<div class="car-switcher-links">';
         if (sibling) {
             var sibKey = sibling.type === 'av' ? 'detail.switcher.sameSeasonAv' : 'detail.switcher.sameSeasonEv';
             var sibText = sibling.type === 'av' ? '同赛季无人车' : '同赛季电车';
@@ -186,21 +215,6 @@ var Components = (function () {
         }
         html += buildSwitcherCard('detail.switcher.prevGen', '上一代赛车', prevGen);
         html += buildSwitcherCard('detail.switcher.nextGen', '下一代赛车', nextGen);
-
-        html += '</div>';
-        html += '<div class="car-switcher-all">';
-        html += '<span class="car-switcher-all-label" data-i18n="detail.switcher.allCars">全部车型</span>';
-        html += '<div class="car-switcher-pills">';
-        CAR_ORDER.forEach(function (id) {
-            var item = CARS[id];
-            var isCurrent = id === currentId;
-            html += '<a class="car-switcher-pill ' + typeClass(item) + (isCurrent ? ' is-current' : '') + '" href="' + item.url + '"'
-                + (isCurrent ? ' aria-current="page"' : '') + '>'
-                + '<span class="pill-id">' + item.id + '</span>'
-                + '<span class="pill-year">' + item.year + '</span>'
-                + '</a>';
-        });
-        html += '</div>';
         html += '</div>';
         html += '</section>';
         return html;

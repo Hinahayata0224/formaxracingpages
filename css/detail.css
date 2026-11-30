@@ -43,11 +43,16 @@
 
 /* ===== 5. 获得奖项 ===== */
 .awards-section { margin-bottom: 4rem; }
-.awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 360px)); justify-content: center; gap: 2rem; }
-.award-card { background-color: #fff; border: 1px solid rgba(16, 24, 40, 0.08); border-radius: 12px; padding: 2rem; text-align: center; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 28px -18px rgba(16, 24, 40, 0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+    justify-content: center;
+    gap: 1.5rem;
+}
+.award-card { background-color: #fff; border: 1px solid rgba(16, 24, 40, 0.08); border-radius: 12px; padding: 2rem 1.25rem; text-align: center; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 28px -18px rgba(16, 24, 40, 0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .award-card:hover { transform: translateY(-4px); border-color: rgba(16, 24, 40, 0.16); box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 18px 40px -20px rgba(16, 24, 40, 0.4); }
 .award-icon { font-size: 2.5rem; color: var(--glow-color); margin-bottom: 1rem; }
-.award-title { font-size: 1.2rem; font-weight: bold; color: var(--secondary-color); margin-bottom: 0.5rem; }
+.award-title { font-size: 1.15rem; font-weight: bold; color: var(--secondary-color); margin-bottom: 0.5rem; }
 .award-year { color: #777; }
 
 /* ===== 6. 深色页头带：跟随 header 高度，两侧铺满视口，配色取该车主色 ===== */
@@ -120,258 +125,101 @@
    8. 跨车型快速导航条 .car-switcher
    由 js/components.js 注入在详情页 .container 内，
    位置紧跟 .awards-section（跨赛季车型快速跳转）。
-   实际注入结构（以 components.js 为准）：
-   <section class="car-switcher">
-     <h2 class="car-switcher-title">跨车型快速导航</h2>
-     <div class="car-switcher-links">
-       <a class="car-switcher-card is-ev|is-av">
-         <span class="car-switcher-label">同赛季电车</span>
-         <span class="car-switcher-name">E-Future 26</span>
-         <span class="car-switcher-meta">
-           <span class="car-switcher-tag">电车</span>
-           <span class="car-switcher-year">2026</span>
-         </span>
-       </a>
-     </div>
-     <div class="car-switcher-all">
-       <span class="car-switcher-all-label">全部车型</span>
-       <div class="car-switcher-pills">
-         <a class="car-switcher-pill is-ev is-current"><span class="pill-id">EF26</span><span class="pill-year">2026</span></a>
-       </div>
-     </div>
-   </section>
-   同时兼容：`.car-switcher-head` 标题区（.car-switcher-title + .car-switcher-sub）、
-   卡片内 `.car-switcher-meta > strong` 与 `<i>` 箭头、`.car-switcher-all > .car-switcher-label`。
    ============================================ */
 .car-switcher {
-    /* 车型固有色（与全站一致：电车红、无人车绿），不随页面 data-theme 漂移 */
-    --sw-ev: #d40000;
-    --sw-ev-soft: rgba(212, 0, 0, 0.05);
+    --sw-ev: #e02020;
     --sw-av: #1b8a3d;
-    --sw-av-soft: rgba(27, 138, 61, 0.05);
-    --sw-ink: #101828;
-    --sw-muted: #667085;
+    --sw-ink: #0f172a;
+    --sw-muted: #64748b;
 
-    margin: 3rem 0 4rem;
-    padding: 2rem;
-    border-radius: 16px;
-    background: #fff;
-    border: 1px solid rgba(16, 24, 40, 0.08);
-    box-shadow: 0 10px 28px -18px rgba(16, 24, 40, 0.25);
+    margin: 4rem 0 4.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(16, 24, 40, 0.09);
 }
 
-/* --- 标题区 --- */
+/* --- 顶部栏：标题 + 按赛季分组的 6 车切换胶囊 --- */
 .car-switcher-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.35rem 1rem;
-    margin-bottom: 1.25rem;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.6rem;
 }
 .car-switcher-title {
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin: 0 0 1.4rem;
-    padding-bottom: 0.7rem;
-    font-size: 1.2rem;
+    margin: 0;
+    padding-left: 0.85rem;
+    font-size: 1.45rem;
     font-weight: 800;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
     color: var(--sw-ink);
+    line-height: 1.25;
 }
-.car-switcher-title::after {
+.car-switcher-title::before {
     content: '';
     position: absolute;
     left: 0;
-    bottom: 0;
-    width: 44px;
-    height: 3px;
-    border-radius: 2px;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 4px;
+    border-radius: 999px;
     background: var(--primary-color);
 }
-.car-switcher-title i { font-size: 0.92rem; color: var(--primary-color); }
-.car-switcher-head .car-switcher-title { margin-bottom: 0; }
-.car-switcher-sub {
-    margin: 0;
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-    color: var(--sw-muted);
-}
 
-/* --- 快捷切换卡片 --- */
-.car-switcher-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-.car-switcher-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.28rem;
-    padding: 1.1rem 2.6rem 1.1rem 1.35rem;
-    border-radius: 12px;
-    border: 1px solid rgba(16, 24, 40, 0.1);
-    background: #f8fafc;
-    text-decoration: none;
-    color: var(--secondary-color);
-    transition: all 0.25s ease;
-}
-/* 左侧车型色竖条 */
-.car-switcher-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 14px;
-    bottom: 14px;
-    width: 3px;
-    border-radius: 3px;
-    background: var(--sw-type, var(--primary-color));
-}
-/* 右侧箭头 */
-.car-switcher-card::after {
-    content: '\2192';
-    position: absolute;
-    right: 1.1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1rem;
-    color: #c0c5cf;
-    transition: color 0.25s ease, transform 0.25s ease;
-}
-.car-switcher-card:hover {
-    border-color: var(--sw-type, var(--primary-color));
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px -18px rgba(16, 24, 40, 0.5);
-}
-.car-switcher-card:hover::after {
-    color: var(--sw-type, var(--primary-color));
-    transform: translateY(-50%) translateX(3px);
-}
-.car-switcher-card:focus-visible {
-    outline: 2px solid var(--sw-type, var(--primary-color));
-    outline-offset: 2px;
-}
-/* 旧约定：卡片内直接放 <i> 箭头时改为行内布局，并去掉重复的 ::after 箭头 */
-.car-switcher-card:has(> i) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-right: 1.35rem;
-}
-.car-switcher-card:has(> i)::after { content: none; }
-.car-switcher-card > i,
-.car-switcher-card .car-switcher-go {
-    flex: none;
-    font-size: 0.9rem;
-    color: #c0c5cf;
-    transition: color 0.25s ease, transform 0.25s ease;
-}
-.car-switcher-card:hover > i,
-.car-switcher-card:hover .car-switcher-go {
-    color: var(--sw-type, var(--primary-color));
-    transform: translateX(3px);
-}
-
-/* 卡片文字层级 */
-.car-switcher-card .car-switcher-label {
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--sw-muted);
-}
-.car-switcher-name {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--sw-ink);
-}
-.car-switcher-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: 0.1rem;
-    font-size: 0.8rem;
-    color: var(--sw-muted);
-}
-/* 旧约定：meta 内是「小标签 span + 车型名 strong」，改为上下两行 */
-.car-switcher-card:has(.car-switcher-meta strong) .car-switcher-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.2rem;
-}
-.car-switcher-meta strong {
-    font-size: 1.02rem;
-    font-weight: 700;
-    color: var(--sw-ink);
-}
-.car-switcher-tag {
-    padding: 0.1rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--sw-type, var(--primary-color));
-    background: rgba(16, 24, 40, 0.06);
-}
-.car-switcher-year {
-    font-size: 0.75rem;
-    color: #8a94a6;
-    font-variant-numeric: tabular-nums;
-}
-
-/* 车型色彩点缀：电动 / 无人驾驶 */
-.car-switcher-card.is-ev { --sw-type: var(--sw-ev); background: var(--sw-ev-soft); border-color: rgba(212, 0, 0, 0.14); }
-.car-switcher-card.is-ev .car-switcher-tag { background: rgba(212, 0, 0, 0.1); }
-.car-switcher-card.is-ev:hover { background: #fff; box-shadow: 0 12px 26px -18px rgba(212, 0, 0, 0.6); }
-.car-switcher-card.is-av { --sw-type: var(--sw-av); background: var(--sw-av-soft); border-color: rgba(27, 138, 61, 0.14); }
-.car-switcher-card.is-av .car-switcher-tag { background: rgba(27, 138, 61, 0.1); }
-.car-switcher-card.is-av:hover { background: #fff; box-shadow: 0 12px 26px -18px rgba(27, 138, 61, 0.6); }
-
-/* --- 底部全车型胶囊条 --- */
+/* --- 赛季分组胶囊矩阵 --- */
 .car-switcher-all {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem 0.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(16, 24, 40, 0.08);
+    gap: 0.5rem 0.75rem;
 }
-.car-switcher-all-label,
-.car-switcher-all > .car-switcher-label {
-    margin-right: 0.15rem;
+.car-switcher-all-label {
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--sw-muted);
+    margin-right: 0.15rem;
 }
-.car-switcher-pills {
+.car-switcher-seasons {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
+}
+.car-switcher-season {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.28rem 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+}
+.car-switcher-season .season-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.03em;
+    margin-right: 0.25rem;
+    font-variant-numeric: tabular-nums;
 }
 .car-switcher-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.42rem;
-    padding: 0.45rem 0.95rem;
+    gap: 0.35rem;
+    padding: 0.28rem 0.72rem;
     border-radius: 999px;
-    border: 1px solid rgba(16, 24, 40, 0.12);
     background: #fff;
-    color: #344054;
-    font-size: 0.84rem;
-    font-weight: 600;
-    line-height: 1.4;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
     text-decoration: none;
     transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 .car-switcher-pill.is-ev { --sw-type: var(--sw-ev); }
 .car-switcher-pill.is-av { --sw-type: var(--sw-av); }
@@ -382,51 +230,199 @@
     border-radius: 50%;
     background: var(--sw-type, var(--primary-color));
 }
-.car-switcher-pill .pill-id { font-weight: 700; letter-spacing: 0.04em; }
-.car-switcher-pill .pill-year { font-size: 0.72rem; color: #8a94a6; font-variant-numeric: tabular-nums; }
 .car-switcher-pill:hover {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    border-color: var(--sw-type, var(--primary-color));
+    color: var(--sw-type, var(--primary-color));
     transform: translateY(-1px);
 }
-.car-switcher-pill:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-}
 .car-switcher-pill.is-current {
-    background: var(--primary-color);
+    background: var(--sw-type, var(--primary-color));
+    border-color: var(--sw-type, var(--primary-color));
     color: #fff;
-    font-weight: 700;
     pointer-events: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 18px -12px var(--primary-color);
-    cursor: default;
+    box-shadow: 0 4px 12px -4px var(--sw-type, var(--primary-color));
 }
-.car-switcher-pill.is-current::before { background: #fff; }
-.car-switcher-pill.is-current .pill-year { color: rgba(255, 255, 255, 0.8); }
+.car-switcher-pill.is-current::before {
+    background: #fff;
+}
 
-/* 导航条移动端 */
+/* --- 快捷切换带图卡片 --- */
+.car-switcher-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+.car-switcher-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 0.75rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 12px 28px -18px rgba(15, 23, 42, 0.22);
+    text-decoration: none;
+    color: var(--sw-ink);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    overflow: hidden;
+}
+.car-switcher-card.is-ev { --sw-type: var(--sw-ev); }
+.car-switcher-card.is-av { --sw-type: var(--sw-av); }
+
+/* 卡片顶部微细车型色光泽线 */
+.car-switcher-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--sw-type, var(--primary-color));
+    opacity: 0.85;
+    transition: width 0.25s ease, opacity 0.25s ease;
+}
+.car-switcher-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(15, 23, 42, 0.16);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), 0 20px 38px -18px rgba(15, 23, 42, 0.32);
+}
+.car-switcher-card:hover::before {
+    width: 5px;
+    opacity: 1;
+}
+
+/* 左侧赛车缩略图 */
+.car-switcher-thumb {
+    flex: 0 0 128px;
+    width: 128px;
+    height: 86px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b111e;
+    margin-left: 0.25rem;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+.car-switcher-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.car-switcher-card:hover .car-switcher-thumb img {
+    transform: scale(1.07);
+}
+
+/* 中间文字信息 */
+.car-switcher-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+.car-switcher-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sw-muted);
+}
+.car-switcher-name {
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--sw-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.car-switcher-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.18rem;
+}
+.car-switcher-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--sw-type, var(--primary-color));
+    background: rgba(15, 23, 42, 0.05);
+}
+.car-switcher-card.is-ev .car-switcher-tag {
+    background: rgba(224, 32, 32, 0.09);
+}
+.car-switcher-card.is-av .car-switcher-tag {
+    background: rgba(27, 138, 61, 0.1);
+}
+.car-switcher-year {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 右侧圆形箭头按钮 */
+.car-switcher-arrow {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+}
+.car-switcher-card:hover .car-switcher-arrow {
+    background: var(--sw-type, var(--primary-color));
+    border-color: var(--sw-type, var(--primary-color));
+    color: #fff;
+    transform: translateX(2px);
+}
+
+/* 移动端适配 */
 @media (max-width: 768px) {
     .car-switcher {
-        margin: 2.5rem 0 3rem;
-        padding: 1.35rem;
-        border-radius: 14px;
+        margin: 3rem 0 3.5rem;
+        padding-top: 2.25rem;
     }
-    .car-switcher-links { grid-template-columns: 1fr; }
-    .car-switcher-title { font-size: 1.1rem; }
-    .car-switcher-card { padding: 1rem 2.4rem 1rem 1.15rem; }
-    .car-switcher-all { gap: 0.55rem; }
+    .car-switcher-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+    .car-switcher-links {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+    .car-switcher-thumb {
+        flex: 0 0 104px;
+        width: 104px;
+        height: 74px;
+    }
+    .car-switcher-name {
+        font-size: 1.05rem;
+    }
 }
 
-/* 尊重减少动态效果偏好 */
 @media (prefers-reduced-motion: reduce) {
     .car-switcher-card,
-    .car-switcher-card > i,
-    .car-switcher-card .car-switcher-go,
-    .car-switcher-card::after,
-    .car-switcher-pill { transition: none; }
-    .car-switcher-card:hover { transform: none; }
-    .car-switcher-card:hover::after { transform: translateY(-50%); }
-    .car-switcher-card:hover > i,
-    .car-switcher-card:hover .car-switcher-go { transform: none; }
+    .car-switcher-thumb img,
+    .car-switcher-arrow,
+    .car-switcher-pill {
+        transition: none;
+    }
+    .car-switcher-card:hover {
+        transform: none;
+    }
 }
