@@ -125,7 +125,7 @@ var Components = (function () {
         /* 第三栏：基地地址、官方邮箱与社媒矩阵 */
         html += '<div class="footer-contact">';
         html += '<h4 data-i18n="footer.contactTitle">联系与关注</h4>';
-        html += '<p class="footer-meta"><i class="fas fa-map-marker-alt"></i> <span data-i18n-html="footer.address">广州市天河区华南理工大学（五山校区）<br>汽车科技大楼 1 楼</span></p>';
+        html += '<p class="footer-meta"><i class="fas fa-map-marker-alt"></i> <span class="footer-address"><span data-i18n="footer.addressLine1">广州市天河区华南理工大学（五山校区）</span><span data-i18n="footer.addressLine2">汽车科技大楼 1 楼</span></span></p>';
         html += '<p class="footer-meta"><i class="fas fa-envelope"></i> <a href="mailto:formax@scutracing.com">formax@scutracing.com</a></p>';
         html += buildSocialLinks();
         html += '</div>';

@@ -687,6 +687,15 @@ footer {
     color: var(--footer-ink);
 }
 
+.footer-contact .footer-meta > span {
+    white-space: pre-line;
+}
+
+.footer-contact .footer-address {
+    display: flex;
+    flex-direction: column;
+}
+
 .footer-meta i {
     flex: none;
     width: 1rem;

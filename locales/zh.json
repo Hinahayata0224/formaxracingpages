@@ -35,7 +35,9 @@
         "slogan": "敢拼敢赢，精益求精",
         "quickLinks": "快速导航",
         "contactTitle": "联系与关注",
-        "address": "广州市天河区华南理工大学（五山校区）<br>汽车科技大楼 1 楼",
+        "address": "广州市天河区华南理工大学（五山校区）\n汽车科技大楼 1 楼",
+        "addressLine1": "广州市天河区华南理工大学（五山校区）",
+        "addressLine2": "汽车科技大楼 1 楼",
         "ef26Link": "E-Future 26 电车",
         "af26Link": "A-Future 26 无人车"
     },

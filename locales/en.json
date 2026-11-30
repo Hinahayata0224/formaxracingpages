@@ -35,7 +35,9 @@
         "slogan": "Dare to Fight, Strive for Perfection",
         "quickLinks": "Quick Links",
         "contactTitle": "Contact & Follow",
-        "address": "1/F Automotive Technology Building,<br>SCUT Wushan Campus, Tianhe District, Guangzhou",
+        "address": "1/F Automotive Technology Building,\nSCUT Wushan Campus, Tianhe District, Guangzhou",
+        "addressLine1": "1/F Automotive Technology Building,",
+        "addressLine2": "SCUT Wushan Campus, Tianhe District, Guangzhou",
         "ef26Link": "E-Future 26 Electric Car",
         "af26Link": "A-Future 26 Driverless Car"
     },
