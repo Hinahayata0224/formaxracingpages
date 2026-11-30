@@ -1,8 +1,8 @@
-name: Sync content from WeChat
+name: Sync content (WeChat + Bilibili)
 
 on:
   schedule:
-    # 每天 09:00（北京时间）：赛场动态、人物故事、分组链接一起同步
+    # 每天 09:00（北京时间）：赛场动态、人物故事、分组链接、B 站视频一起同步
     - cron: '0 1 * * *'
   workflow_dispatch:
     inputs:
@@ -46,14 +46,19 @@ jobs:
       - name: Sync group links
         run: node tools/sync-groups.mjs
 
+      # B 站接口偶发风控时不阻塞整条流水线；有变化会在下面的提交步骤一起提交
+      - name: Sync Bilibili videos
+        continue-on-error: true
+        run: node tools/sync-videos.mjs
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data image/race
+          git add data image/race image/videos
           if git diff --cached --quiet; then
             echo "没有变化，跳过提交"
             exit 0
           fi
-          git commit -m "chore(content): sync from WeChat albums"
+          git commit -m "chore(content): sync from WeChat albums & Bilibili"
           git push
