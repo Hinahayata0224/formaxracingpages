@@ -134,46 +134,26 @@ const DEFAULT_ITEMS = [
     promo: true,
     tag: '年度宣传片',
     tag_en: 'Team Showreel',
-    title: '此心与生俱来丨华南理工 Formax 方程式赛场燃向短片',
-    title_en: 'Born With This Heart — SCUT Formax Racing Circuit Showreel',
-    desc: '从车间彻夜轰鸣的碳纤维打磨与代码调试，到合肥赛场引擎与电机的全速嘶吼——敢拼敢赢，精益求精，此心与生俱来。',
-    desc_en: 'From late-night carbon layups and code debugging in the workshop to full-throttle runs on the Hefei circuit — dare to fight, dare to win; this passion is born within us.',
   },
   {
     bvid: 'BV1x412zgEj3',
     tag: '2026 赛场实录',
     tag_en: 'FSAC 2026 Onboard',
-    title: '【FSAC 2026】无人方程式 AF26 高速循迹逐星三圈（全国亚军）',
-    title_en: 'FSAC 2026 — Driverless AF26 Trackdrive 3-Lap Onboard (National Runner-Up)',
-    desc: '2026 赛季中国大学生无人驾驶方程式大赛高速循迹赛项实录，A-Future 26 稳定完成建图与高速控车，斩获全国亚军。',
-    desc_en: 'Full trackdrive onboard from Formula Student Autonomous China 2026 as A-Future 26 maps and attacks the circuit to claim National Runner-Up.',
   },
   {
     bvid: 'BV1Lhxc6wEXs',
     tag: '2026 新车发布',
     tag_en: '2026 Launch Teaser',
-    title: '驰候君临丨2026 赛季 EF26 & AF26 新车发布会概念先导片',
-    title_en: 'Ready to Reign — 2026 Season EF26 & AF26 New Car Launch Teaser',
-    desc: '第十二代电动方程式赛车 E-Future 26 与第七代无人驾驶赛车 A-Future 26 破茧而出，双车同台亮相。',
-    desc_en: 'Unveiling our 12th-gen electric car E-Future 26 and 7th-gen driverless car A-Future 26.',
   },
   {
     bvid: 'BV1sHQ7BXE4J',
     tag: '2026 赛道冬测',
     tag_en: '2026 Winter Testing',
-    title: '回顾丨2026 赛季电动方程式赛车冬测动态跑动集锦',
-    title_en: 'Recap — 2026 Electric Formula Car Winter Track Testing',
-    desc: '四轮边电机与扭矩矢量控制（TVC）赛道实测，每一次出弯与制动都在为新赛季积累关键动力学数据。',
-    desc_en: 'Four in-wheel motors and torque vectoring put to the test on track, gathering crucial vehicle dynamics data.',
   },
   {
     bvid: 'BV1CvZ7BvE3A',
     tag: '赛季纪录片',
     tag_en: 'Season Documentary',
-    title: '竞速·热爱丨华南理工大学 Formax 方程式赛车队赛季纪录片',
-    title_en: 'Racing & Passion — SCUT Formax Racing Team Season Documentary',
-    desc: '16 分钟深度纪实，记录华工赛车手与工程师们一年四季的造车故事、赛场悲喜与薪火相传。',
-    desc_en: 'A 16-minute documentary capturing a full year of engineering grit, trackside emotion, and generational legacy.',
   },
 ];
 
@@ -208,13 +188,16 @@ async function main() {
   for (const item of items) {
     console.log(`拉取 ${item.bvid} …`);
     const meta = await fetchBiliView(item.bvid);
-    if (!item.title) item.title = meta.title;
-    item.rawTitle = meta.title;
+    // 严格保持 B 站原生标题与描述文字，不做任何人工改写
+    item.title = meta.title;
+    item.desc = meta.desc === '-' ? '' : meta.desc;
+    delete item.rawTitle;
+    delete item.title_en;
+    delete item.desc_en;
     item.cid = meta.cid;
     item.date = meta.date;
     item.duration = meta.duration;
     item.views = meta.views;
-    if (!item.desc && meta.desc) item.desc = meta.desc;
 
     const webpRel = `image/videos/${item.bvid}.webp`;
     const webpAbs = path.join(ROOT, webpRel);
