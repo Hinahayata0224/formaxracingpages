@@ -48,7 +48,8 @@
             "slide1": {
                 "title": "Formax Racing Team",
                 "desc": "We are a passionate and innovative Formula Student team dedicated to designing and manufacturing high-performance formula race cars.",
-                "cta": "Learn More"
+                "cta": "Learn More",
+                "watchPromo": "Watch Showreel"
             },
             "slide2": {
                 "title": "E-Future Electric Race Car",
@@ -149,6 +150,14 @@
         "race": {
             "title": "Race Updates",
             "more": "View all race updates"
+        },
+        "videos": {
+            "kicker": "FORMAX MEDIA · BILIBILI",
+            "title": "Track in Motion",
+            "subtitle": "Track testing, autonomous trackdrive runs, and behind-the-scenes season films",
+            "playlistTitle": "Featured Videos",
+            "more": "Visit Our Official Bilibili Channel",
+            "openBili": "Watch on Bilibili"
         },
         "news": {
             "title": "Team News",

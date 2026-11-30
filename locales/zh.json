@@ -48,7 +48,8 @@
             "slide1": {
                 "title": "Formax方程式赛车队",
                 "desc": "我们是一支充满激情与创新精神的大学生方程式赛车队，致力于设计和制造高性能的方程式赛车。",
-                "cta": "了解更多"
+                "cta": "了解更多",
+                "watchPromo": "观看宣传片"
             },
             "slide2": {
                 "title": "E-Future电动方程式赛车",
@@ -149,6 +150,14 @@
         "race": {
             "title": "赛场动态",
             "more": "查看全部赛场动态"
+        },
+        "videos": {
+            "kicker": "FORMAX MEDIA · BILIBILI",
+            "title": "光影赛场",
+            "subtitle": "记录实车试跑、无人驾驶循迹与赛季幕后的高燃时刻",
+            "playlistTitle": "精选视频",
+            "more": "前往 Bilibili 官方频道查看更多",
+            "openBili": "在 Bilibili 打开"
         },
         "news": {
             "title": "车队动态",

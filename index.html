@@ -575,6 +575,518 @@
                        color: var(--primary-color); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.04em;
                        text-decoration: none; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
         .race-more a:hover { background-color: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+
+        /* Hero CTA group & Watch Promo button */
+        .slide-actions {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+        .btn-promo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            background: rgba(10, 18, 32, 0.52);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-promo i {
+            font-size: 0.85rem;
+            color: var(--glow-color);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .btn-promo:hover {
+            background: #fff;
+            border-color: #fff;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+        }
+        .btn-promo:hover i {
+            color: var(--primary-color);
+            transform: scale(1.12);
+        }
+
+        /* Videos Section：光影赛场（深色剧院专栏） */
+        .videos-section {
+            position: relative;
+            padding: 5.5rem 0;
+            background:
+                radial-gradient(65% 85% at 22% 10%, rgba(80, 152, 224, 0.16) 0%, rgba(6, 11, 20, 0) 65%),
+                radial-gradient(55% 75% at 88% 90%, rgba(26, 63, 110, 0.24) 0%, rgba(6, 11, 20, 0) 65%),
+                linear-gradient(180deg, #060a12 0%, #0a1220 50%, #060a12 100%);
+            color: #fff;
+            overflow: hidden;
+        }
+        .videos-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.25rem;
+            margin-bottom: 2.4rem;
+        }
+        .videos-head-left .videos-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--glow-color);
+            margin-bottom: 0.55rem;
+        }
+        .videos-head-left h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #fff;
+            margin: 0 0 0.45rem;
+        }
+        .videos-head-left p {
+            margin: 0;
+            font-size: 0.96rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .videos-channel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.65rem 1.35rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        .videos-channel-btn i.fa-bilibili {
+            color: #00a1d6;
+            font-size: 1.05rem;
+        }
+        .videos-channel-btn:hover {
+            background: rgba(80, 152, 224, 0.18);
+            border-color: var(--glow-color);
+            transform: translateY(-2px);
+        }
+
+        /* 剧院双栏布局：左侧主舞台 + 右侧精选播放列表 */
+        .videos-theater {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+            gap: 1.6rem;
+            align-items: start;
+        }
+        .video-stage {
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+        .video-stage-screen {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #04070d;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .video-stage-screen.is-playing {
+            cursor: default;
+        }
+        .video-stage-screen iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .video-stage-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+        }
+        .video-stage-screen:hover .video-stage-cover {
+            transform: scale(1.04);
+            filter: brightness(1.06);
+        }
+        .video-stage-shade {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(5, 10, 20, 0.18) 0%, rgba(5, 10, 20, 0.58) 100%),
+                linear-gradient(180deg, rgba(5, 10, 20, 0.45) 0%, rgba(5, 10, 20, 0) 35%, rgba(5, 10, 20, 0.75) 100%);
+            pointer-events: none;
+        }
+        .video-stage-top {
+            position: absolute;
+            top: 1.1rem;
+            left: 1.2rem;
+            right: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            pointer-events: none;
+        }
+        .video-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(26, 63, 110, 0.88);
+            border: 1px solid rgba(130, 190, 255, 0.35);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+        }
+        .video-duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.26rem 0.68rem;
+            border-radius: 999px;
+            background: rgba(6, 10, 18, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(6px);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.76rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        .video-play-trigger {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(26, 63, 110, 0.82);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 1.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.75);
+            transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .video-play-trigger i {
+            margin-left: 4px;
+        }
+        .video-play-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(80, 152, 224, 0.55);
+            animation: videoPulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        @keyframes videoPulseRing {
+            0% { transform: scale(0.92); opacity: 0.9; }
+            100% { transform: scale(1.28); opacity: 0; }
+        }
+        .video-stage-screen:hover .video-play-trigger {
+            background: var(--glow-color);
+            border-color: #fff;
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        .video-stage-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+            padding: 1.35rem 1.5rem 1.45rem;
+        }
+        .video-stage-text {
+            flex: 1 1 360px;
+            min-width: 0;
+        }
+        .video-stage-text h3 {
+            margin: 0 0 0.45rem;
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.4;
+        }
+        .video-stage-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.68);
+        }
+        .video-bili-ext {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+        }
+        .video-bili-ext i.fa-bilibili { color: #00a1d6; font-size: 0.95rem; }
+        .video-bili-ext i.fa-external-link-alt { font-size: 0.72rem; opacity: 0.7; }
+        .video-bili-ext:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: #fff;
+        }
+
+        /* 右侧精选播放列表 */
+        .video-playlist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .video-item {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.65rem;
+            border-radius: 13px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.24s ease;
+        }
+        .video-item:hover {
+            background: rgba(30, 41, 59, 0.78);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateX(3px);
+        }
+        .video-item.is-active {
+            background: linear-gradient(90deg, rgba(26, 63, 110, 0.58) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border-color: var(--glow-color);
+            box-shadow: 0 10px 26px -14px rgba(80, 152, 224, 0.55);
+        }
+        .video-item-thumb {
+            position: relative;
+            flex: 0 0 124px;
+            width: 124px;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #05080f;
+        }
+        .video-item-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .video-item:hover .video-item-thumb img {
+            transform: scale(1.06);
+        }
+        .video-item-play {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 10, 20, 0.32);
+            color: #fff;
+            font-size: 0.82rem;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+        .video-item:hover .video-item-play,
+        .video-item.is-active .video-item-play {
+            opacity: 1;
+        }
+        .video-item-dur {
+            position: absolute;
+            right: 5px;
+            bottom: 4px;
+            padding: 0.08rem 0.38rem;
+            border-radius: 4px;
+            background: rgba(5, 10, 20, 0.82);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.68rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        .video-item-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .video-item-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            margin-bottom: 0.28rem;
+        }
+        .video-item-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--glow-color);
+        }
+        .video-item-date {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.45);
+            font-variant-numeric: tabular-nums;
+        }
+        .video-item-live {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.14);
+            padding: 0.06rem 0.45rem;
+            border-radius: 999px;
+        }
+        .video-item-body h4 {
+            margin: 0;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.42;
+            color: rgba(255, 255, 255, 0.92);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 宣传片全屏弹窗（Video Lightbox Modal） */
+        .video-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+        .video-modal.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .video-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(4, 8, 16, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .video-modal-dialog {
+            position: relative;
+            z-index: 1;
+            width: min(1040px, 100%);
+            border-radius: 16px;
+            background: #0b1322;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.92);
+            overflow: hidden;
+        }
+        .video-modal-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.25rem;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .video-modal-bar h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-modal-tools {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex: none;
+        }
+        .video-modal-close {
+            appearance: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .video-modal-close:hover {
+            background: #e02020;
+            border-color: #e02020;
+        }
+        .video-modal-player {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+        .video-modal-player iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        @media (max-width: 960px) {
+            .videos-theater {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .videos-section { padding: 3.8rem 0; }
+            .videos-head-left h2 { font-size: 1.85rem; }
+            .video-play-trigger { width: 60px; height: 60px; font-size: 1.2rem; }
+            .video-stage-info { padding: 1.1rem; }
+            .video-stage-text h3 { font-size: 1.05rem; }
+            .video-item-thumb { flex: 0 0 108px; width: 108px; }
+        }
         /* News */
         .news { background-color: var(--light-gray); padding: 2rem 0; }
         .news-container { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
@@ -750,7 +1262,13 @@
                         <div class="slide-kicker">SOUTH CHINA UNIVERSITY OF TECHNOLOGY · FORMULA STUDENT</div>
                         <h1 data-i18n="index.hero.slide1.title">Formax方程式赛车队</h1>
                         <p data-i18n="index.hero.slide1.desc">我们是一支充满激情与创新精神的大学生方程式赛车队，致力于设计和制造高性能的方程式赛车。</p>
-                        <a href="#about" class="btn" data-i18n="index.hero.slide1.cta">了解更多</a>
+                        <div class="slide-actions">
+                            <a href="#about" class="btn" data-i18n="index.hero.slide1.cta">了解更多</a>
+                            <button type="button" class="btn-promo" id="heroWatchPromo">
+                                <i class="fas fa-play"></i>
+                                <span data-i18n="index.hero.slide1.watchPromo">观看宣传片</span>
+                            </button>
+                        </div>
                     </div>
                     <div class="slide-image" data-parallax="0.2" style="background-image: url('image/hero/hero-slide-1.webp')"></div>
                 </div>
@@ -1021,6 +1539,49 @@
         </div>
     </section>
 
+    <!-- Videos：光影赛场（数据来自 data/videos.json，js/videos.js 渲染） -->
+    <section id="videos" class="videos-section">
+        <div class="container">
+            <div class="videos-head">
+                <div class="videos-head-left">
+                    <div class="videos-kicker"><i class="fas fa-film"></i> <span data-i18n="index.videos.kicker">FORMAX MEDIA · BILIBILI</span></div>
+                    <h2 data-i18n="index.videos.title">光影赛场</h2>
+                    <p data-i18n="index.videos.subtitle">记录实车试跑、无人驾驶循迹与赛季幕后的高燃时刻</p>
+                </div>
+                <a class="videos-channel-btn" href="https://space.bilibili.com/398023708" target="_blank" rel="noopener">
+                    <i class="fab fa-bilibili"></i>
+                    <span data-i18n="index.videos.more">前往 Bilibili 官方频道查看更多</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="videos-theater">
+                <div class="video-stage" id="videoStage">
+                    <!-- 由 js/videos.js 渲染主舞台 -->
+                </div>
+                <div class="video-playlist" id="videoList" role="listbox" aria-label="精选视频列表">
+                    <!-- 由 js/videos.js 渲染精选播放列表 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 宣传片弹窗播放器 -->
+    <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="video-modal-backdrop"></div>
+        <div class="video-modal-dialog">
+            <div class="video-modal-bar">
+                <h3 id="videoModalTitle">此心与生俱来丨华南理工 Formax 方程式赛场燃向短片</h3>
+                <div class="video-modal-tools">
+                    <a class="video-bili-ext" id="videoModalBiliLink" href="https://www.bilibili.com/video/BV1QFkYBSEk5/" target="_blank" rel="noopener">
+                        <i class="fab fa-bilibili"></i> <span data-i18n="index.videos.openBili">在 Bilibili 打开</span>
+                    </a>
+                    <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close">&times;</button>
+                </div>
+            </div>
+            <div class="video-modal-player" id="videoModalMount"></div>
+        </div>
+    </div>
+
     <!-- News -->
     <section id="news" class="news">
         <div class="container">
@@ -1101,6 +1662,7 @@
     <script src="js/common.js"></script>
     <script src="js/i18n.js?v=20261130"></script>
     <script src="js/race.js"></script>
+    <script src="js/videos.js?v=20261130"></script>
     <script src="js/news.js"></script>
 <script src="js/sponsors.js"></script>
     <script src="js/groups.js"></script>

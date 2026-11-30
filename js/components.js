@@ -59,6 +59,7 @@ var Components = (function () {
         { key: 'nav.cars', label: '赛车展示', href: '#car' },
         { key: 'footer.ef26Link', label: 'E-Future 26 电车', href: 'EF26_detail.html' },
         { key: 'footer.af26Link', label: 'A-Future 26 无人车', href: 'AF26_detail.html' },
+        { key: 'index.videos.title', label: '光影赛场', href: '#videos' },
         { key: 'nav.team', label: '管理团队', href: 'team.html' },
         { key: 'nav.sponsors', label: '合作伙伴', href: 'sponsor.html' },
         { key: 'nav.contact', label: '联系我们', href: 'contactus.html' }
