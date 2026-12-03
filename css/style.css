@@ -96,6 +96,9 @@ a {
     background-color: var(--accent-color);
     color: var(--primary-color);
     transform: translateY(-3px);
+    /* 悬停翻成白底后，在浅色页面（#f5f5f5 / 白）上按钮会失去轮廓，
+       文字像凭空浮在背景上。补一圈主题色内描边 + 轻微外扩光晕保持形状可辨。 */
+    box-shadow: 0 0 0 1.5px var(--primary-color) inset, 0 10px 24px -12px rgba(16, 24, 40, 0.5);
 }
 
 /* ---------- Section Common ---------- */
@@ -143,6 +146,9 @@ section {
     background-color: var(--primary-color);
     transition: width 0.4s ease;
 }
+
+/* 标题短横线在鼠标移入章节标题时轻微展开（此前只有 transition 没有触发态） */
+.section-title:hover h2::after { width: 64px; }
 
 /* ---------- Navigation ---------- */
 header {
@@ -283,7 +289,11 @@ nav {
     cursor: pointer;
 }
 
-/* ---------- Floating Back Button ---------- */
+/* ---------- Floating Back Button ----------
+   此前同一规则里先后写了 border-radius: 50% 与 border-radius: 5px，
+   后者覆盖前者，导致这个按钮实际渲染成一个贴左上的生硬小白方块（与注释里
+   「移动端同样圆形」的意图相反）。这里去掉重复声明恢复圆形，并把左边缘
+   对齐到 .container 的左边界（宽屏下不再孤零零贴在视口最左侧）。 */
 .floating-back-btn span {
     position: absolute;
     width: 1px;
@@ -300,27 +310,28 @@ nav {
     text-decoration: none;
     position: fixed;
     top: 102px;
-    left: 18px;
+    left: max(18px, calc(50vw - 600px));
     width: 40px;
     height: 40px;
     padding: 0;
     border-radius: 50%;
-    background-color: var(--accent-color);
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: var(--primary-color);
-    border-radius: 5px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(16, 24, 40, 0.08);
+    box-shadow: 0 6px 18px -8px rgba(16, 24, 40, 0.55);
     z-index: 1000;
     gap: 0.5rem;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .floating-back-btn:hover {
     background-color: var(--primary-color);
     color: var(--accent-color);
+    border-color: transparent;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 12px 24px -10px rgba(16, 24, 40, 0.6);
 }
 
 /* ---------- Back Button (Detail Pages) ---------- */
@@ -819,45 +830,58 @@ footer {
      > a.car-switcher-pill(.is-ev|.is-av|.is-current) > .pill-id + .pill-year
    —— 修改注入结构时请同步 css/detail.css。 */
 
-/* ---------- Floating Lang Switcher ---------- */
+/* ---------- Mobile Lang Switcher ----------
+   原实现是固定在视口右下角的两颗 44×44 圆球（.lang-float），
+   在移动端会常驻压住正文段落、赛车卡规格数字与详情页规格卡，
+   属于「永久遮挡内容」的控件。现在由 js/i18n.js 注入到顶部导航栏内
+   （汉堡按钮左侧），样式改为紧凑胶囊：既不遮挡正文，又始终可见可点。 */
 .lang-float {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: none;
 }
 
 @media (min-width: 769px) {
     .lang-float { display: none; }
 }
 
+@media (max-width: 768px) {
+    .lang-float {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        /* auto 左外边距把胶囊与汉堡按钮一起推到导航右侧（相邻而非被 space-between 拉开） */
+        margin-left: auto;
+        margin-right: 0.6rem;
+        padding: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+}
+
 .lang-float a {
     display: block;
-    width: 44px;
-    height: 44px;
-    line-height: 44px;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 0.5rem;
+    line-height: 26px;
     text-align: center;
-    border-radius: 50%;
-    background-color: var(--team-primary);
+    border-radius: 999px;
     color: var(--accent-color);
-    font-size: 0.8rem;
-    font-weight: bold;
-    opacity: 0.6;
-    transition: all 0.3s;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    opacity: 0.62;
+    transition: opacity 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
 .lang-float a.active {
     opacity: 1;
     background-color: var(--primary-color);
+    color: var(--accent-color);
 }
 
 .lang-float a:hover {
     opacity: 1;
-    transform: scale(1.1);
 }
 
 /* ---------- Responsive ---------- */
@@ -911,6 +935,9 @@ footer {
 
     .hamburger {
         display: block;
+        /* 16px 的三条杠在触屏上点击热区偏小，放大到约 22px */
+        font-size: 1.35rem;
+        line-height: 1;
     }
 
     /* Mobile Lang Switch */

@@ -57,7 +57,8 @@
             html += '<div class="news-item">';
             html += '<div class="news-date">' + esc(item.date || '') + (tag ? ' · ' + esc(tag) : '') + '</div>';
             html += '<h3 class="news-title"><a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener">' +
-                esc(pick(item, 'title')) + '</a></h3>';
+                '<span>' + esc(pick(item, 'title')) + '</span>' +
+                '<i class="fas fa-arrow-right news-arrow" aria-hidden="true"></i></a></h3>';
             html += '</div>';
         });
         listEl.innerHTML = html;

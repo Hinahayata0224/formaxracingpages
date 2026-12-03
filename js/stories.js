@@ -44,6 +44,11 @@
         return y + '年' + mo + '月' + d + '日';
     }
 
+    // 卡片底部的外链引导文案（卡片本身是跳转公众号专访的链接）
+    function readLabel() {
+        return lang() === 'en' ? 'Read the interview' : '阅读人物专访';
+    }
+
     function render() {
         if (!loaded && !items.length) {
             listEl.innerHTML = '';
@@ -68,6 +73,7 @@
                 + '<div class="story-date">' + esc(formatDate(item.date)) + '</div>'
                 + '<h3>' + esc(pick(item, 'title')) + '</h3>'
                 + '<p class="story-excerpt">' + esc(pick(item, 'excerpt')) + '</p>'
+                + '<span class="story-go">' + esc(readLabel()) + '<i class="fas fa-arrow-right" aria-hidden="true"></i></span>'
                 + '</div></a></div>';
         });
         listEl.innerHTML = html;

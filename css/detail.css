@@ -15,28 +15,108 @@
 .car-detail-specs h2 { font-size: 2rem; margin-bottom: 2rem; color: var(--secondary-color); position: relative; padding-bottom: 1rem; }
 .car-detail-specs h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background-color: var(--primary-color); }
 
-/* ===== 2. 技术规格卡片 ===== */
-.specs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem; }
-.spec-item { background-color: #fff; border: 1px solid rgba(16, 24, 40, 0.08); border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 28px -18px rgba(16, 24, 40, 0.35); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+/* ===== 2. 技术规格卡片 =====
+   用 flex + justify-content:center 取代 grid：6 车均为 8 项规格，
+   3 列排布时最后一行只剩 2 项，居中后比左对齐留白更自然。 */
+.specs-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+.spec-item { flex: 1 1 150px; max-width: 190px; background-color: #fff; border: 1px solid rgba(16, 24, 40, 0.08); border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 28px -18px rgba(16, 24, 40, 0.35); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
 .spec-item:hover { transform: translateY(-3px); border-color: rgba(16, 24, 40, 0.16); box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 16px 36px -18px rgba(16, 24, 40, 0.4); }
 .spec-value { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em; color: var(--primary-color); margin-bottom: 0.45rem; font-variant-numeric: tabular-nums; }
 .spec-label { color: #667085; font-size: 0.85rem; letter-spacing: 0.02em; }
 
-/* ===== 3. 技术创新亮点 ===== */
+/* ===== 3. 技术创新亮点：上图下文「技术卡」 =====
+   原实现是「图片 + 底部悬停抽屉」：抽屉收起时只露出顶部 3.8rem，
+   而该处遮罩接近透明，白色标题直接压在白底科研图表（CFD 曲线 / 点云 / CAD 三视图）上
+   几乎不可读；移动端又改为整图 85% 面积被深色遮罩覆盖，图表只剩一条亮边。
+   现改为「图片区完整展示 + 下方常驻深色文字面板」：
+     · object-fit: contain 保证坐标轴与数据不被裁切（科研图不能丢信息）
+     · 文字常驻显示，桌面 / 触屏 / 键盘完全一致，不再依赖 :hover
+     · 深色卡体与详情页深色页头带、car-switcher 深色缩略图形成统一语言 */
 .innovation-section { margin-bottom: 4rem; }
-.innovation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-.innovation-card { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px var(--card-shadow); }
-.innovation-image { width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.5s; }
-.innovation-card:hover .innovation-image { transform: scale(1.1); }
-.innovation-overlay { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); color: var(--accent-color); padding: 1.5rem; transform: translateY(calc(100% - 3.8rem)); transition: transform 0.3s; }
-.innovation-card:hover .innovation-overlay { transform: translateY(0); }
-.innovation-title { font-size: 1.2rem; margin-bottom: 0.5rem; }
-.innovation-overlay p { font-size: 0.9rem; opacity: 0.9; }
+.innovation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+    counter-reset: innov;
+}
+.innovation-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0b1220;
+    border: 1px solid rgba(16, 24, 40, 0.10);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 18px 40px -24px rgba(16, 24, 40, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.innovation-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-soft);
+    box-shadow: 0 4px 10px rgba(16, 24, 40, 0.06), 0 28px 52px -26px rgba(16, 24, 40, 0.6);
+}
+/* 图片区：16:10 统一画幅 + contain 完整展示，深色底板吸收不同宽高比 */
+.innovation-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    background: linear-gradient(180deg, #0b1220 0%, #111a2b 100%);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.innovation-card:hover .innovation-image { transform: scale(1.04); }
+/* 序号角标：01 ~ 06，给 6 张卡一个可扫读的节奏 */
+.innovation-card::before {
+    counter-increment: innov;
+    content: counter(innov, decimal-leading-zero);
+    position: absolute;
+    top: 0.75rem;
+    left: 0.85rem;
+    z-index: 2;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(5, 8, 13, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+/* 文字区：常驻深色面板 */
+.innovation-overlay {
+    position: relative;
+    transform: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.15rem 1.3rem 1.35rem;
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+.innovation-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--accent-soft);
+}
+.innovation-overlay p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.72;
+    color: rgba(255, 255, 255, 0.74);
+}
 
 /* ===== 4. 赛车故事 ===== */
 .story-section { display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 4rem; }
 .story-section .story-content { flex: 1; min-width: 300px; }
-.story-section .story-content h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--secondary-color); }
 .story-section .story-content p { margin-bottom: 1rem; line-height: 1.8; }
 .story-image { flex: 1; min-width: 300px; align-self: flex-start; position: sticky; top: 100px; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px var(--card-shadow); }
 .story-image img { width: 100%; height: auto; display: block; }
@@ -55,20 +135,23 @@
 .award-title { font-size: 1.15rem; font-weight: bold; color: var(--secondary-color); margin-bottom: 0.5rem; }
 .award-year { color: #777; }
 
-/* ===== 6. 深色页头带：跟随 header 高度，两侧铺满视口，配色取该车主色 ===== */
+/* ===== 6. 深色页头带：跟随 header 高度，两侧铺满视口，配色取该车主色 =====
+   底部收边由「110px 灰雾渐变」改为「实色硬边 + 主题色微光底线」：
+   原来的 110px 线性渐变会在白色页面上拖出一条脏灰雾带，显得像未调完的过渡。 */
 .car-detail-header { position: relative; }
 .car-detail-header::before {
     content: '';
     position: absolute;
     top: -100px;
-    bottom: -90px;
+    bottom: 0;
     left: calc(50% - 50vw);
     right: calc(50% - 50vw);
     z-index: -1;
     pointer-events: none;
     background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--accent-soft) 16%, var(--accent-soft) 84%, rgba(255, 255, 255, 0) 100%) bottom / 100% 2px no-repeat,
         radial-gradient(70% 100% at 50% 0%, var(--accent-glow) 0%, rgba(5, 8, 13, 0) 60%),
-        linear-gradient(180deg, #05080d 0%, #070d16 calc(100% - 110px), rgba(7, 13, 22, 0) 100%);
+        linear-gradient(180deg, #05080d 0%, #070d16 100%);
 }
 .car-detail-image {
     box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -89,40 +172,29 @@
 .spec-value { color: var(--accent-soft); }
 .spec-label { color: rgba(255, 255, 255, 0.62); }
 
-/* ===== 7. 移动端适配 ===== */
+/* ===== 7. 详情页章节标题：接入全站统一的「序号 + 短横线」体系 =====
+   6 个详情页原本用裸 <h2 style="text-align:center">，与全站 .section-title 的
+   01 / 02 / 03 序号 + 40px 主题色短横线脱节。统一改用 .section-title 后，
+   序号颜色与短横线自动跟随 ev 红 / av 绿主题。 */
+.innovation-section .section-title,
+.awards-section .section-title { margin-bottom: 2.6rem; }
+/* 「赛车故事」标题位于左栏，保持左对齐而非居中 */
+.section-title--left { text-align: left; }
+.section-title--left h2::after { left: 0; transform: none; }
+.story-section .section-title { margin-bottom: 2rem; }
+
+/* ===== 8. 移动端适配 ===== */
 @media (max-width: 768px) {
     .car-detail-header { flex-direction: column; }
     .story-image { position: static; }
-}
-
-/* 移动端 / 无悬停设备：创新亮点文字常驻显示，不再依赖 :hover 滑出 */
-@media (max-width: 768px), (hover: none) {
-    .innovation-card {
-        height: auto;
-        min-height: 260px;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-    }
-    .innovation-card img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    .innovation-card:hover .innovation-image { transform: none; }
-    .innovation-overlay {
-        position: relative;
-        transform: translateY(0);
-        background: linear-gradient(to top, rgba(13, 17, 23, 0.96) 0%, rgba(13, 17, 23, 0.85) 75%, rgba(13, 17, 23, 0.55) 100%);
-        padding-top: 5rem;
-    }
-    .innovation-card:hover .innovation-overlay { transform: translateY(0); }
+    .innovation-grid { gap: 1.25rem; }
+    .innovation-overlay { padding: 1rem 1.1rem 1.15rem; }
+    .innovation-title { font-size: 1.02rem; }
+    .innovation-overlay p { font-size: 0.85rem; line-height: 1.68; }
 }
 
 /* ============================================
-   8. 跨车型快速导航条 .car-switcher
+   9. 跨车型快速导航条 .car-switcher
    由 js/components.js 注入在详情页 .container 内，
    位置紧跟 .awards-section（跨赛季车型快速跳转）。
    ============================================ */
@@ -419,10 +491,16 @@
     .car-switcher-card,
     .car-switcher-thumb img,
     .car-switcher-arrow,
-    .car-switcher-pill {
+    .car-switcher-pill,
+    .innovation-card,
+    .innovation-image {
         transition: none;
     }
-    .car-switcher-card:hover {
+    .car-switcher-card:hover,
+    .innovation-card:hover {
+        transform: none;
+    }
+    .innovation-card:hover .innovation-image {
         transform: none;
     }
 }

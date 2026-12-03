@@ -178,10 +178,24 @@ var I18n = (function () {
             navLinks.appendChild(switcherDiv);
         }
 
-        // Always inject floating switcher as mobile fallback
+        /*
+         * 移动端切换器：注入到顶部导航栏内（汉堡按钮左侧），不再固定在视口右下角。
+         * 原来的右下角双圆球会常驻压住正文段落、赛车卡规格数字与详情页规格卡，
+         * 属于永久遮挡内容的控件；放进导航栏后既不遮挡正文，又始终可见可点。
+         * 找不到 nav 时（极少数页面未注入 header）回退到 body，保持功能可用。
+         */
         var floatDiv = document.createElement('div');
         floatDiv.innerHTML = buildSwitcher(false);
-        document.body.appendChild(floatDiv.firstChild);
+        var floatNode = floatDiv.firstChild;
+        var nav = document.querySelector('header nav');
+        var hamburger = document.querySelector('header nav .hamburger');
+        if (nav && hamburger && hamburger.parentNode === nav) {
+            nav.insertBefore(floatNode, hamburger);
+        } else if (nav) {
+            nav.appendChild(floatNode);
+        } else {
+            document.body.appendChild(floatNode);
+        }
     }
 
     // ---------- 绑定语言切换事件 ----------

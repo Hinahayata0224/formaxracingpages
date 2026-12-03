@@ -5,15 +5,20 @@
     <meta name="robots" content="noindex, follow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="thankyouPage.pageTitle">感谢提交 - Formax方程式赛车队</title>
-    <link rel="stylesheet" href="css/fontawesome/all.min.css?v=20261130c">
-    <link rel="stylesheet" href="css/style.css?v=20261130c">
-    <link rel="stylesheet" href="css/effects.css?v=20261130c">
+    <link rel="stylesheet" href="css/fontawesome/all.min.css?v=20261204">
+    <link rel="stylesheet" href="css/style.css?v=20261204">
+    <link rel="stylesheet" href="css/effects.css?v=20261204">
     <style>
         /* ===== Page-specific Styles: thankyou.html ===== */
         body { display: flex; flex-direction: column; min-height: 100vh; }
+        /* 与 team.html / sponsor.html 的 sub-hero 用同一套「顶部辉光 + 纵向压暗」配方，
+           取代原来一层平铺的 70% 黑（会把背景照片压成一张灰板） */
         .hero {
             flex: 1;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('image/misc/hero.jpg') no-repeat center center/cover;
+            background:
+                radial-gradient(70% 90% at 50% 0%, rgba(80, 152, 224, 0.22) 0%, rgba(5, 8, 13, 0) 62%),
+                linear-gradient(180deg, rgba(5, 8, 13, 0.62) 0%, rgba(5, 8, 13, 0.74) 52%, #05080d 100%),
+                url('image/misc/hero.jpg') no-repeat center center/cover;
             color: var(--accent-color);
             display: flex;
             align-items: center;
@@ -21,21 +26,21 @@
             text-align: center;
             padding: 2rem;
         }
-        .hero-content { max-width: 800px; padding: 2rem; border-radius: 15px; }
-        .hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
-        .hero p { font-size: 1.2rem; margin-bottom: 2.5rem; line-height: 1.8; }
+        .hero-content { max-width: 720px; padding: 2.5rem 2rem; }
+        .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 1.25rem; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55); }
+        .hero p { font-size: 1.05rem; margin-bottom: 2.25rem; line-height: 1.9; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.82); }
         .btn i { margin-right: 0.5rem; }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { font-size: 1.1rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
         }
         @media (max-width: 480px) {
-            .hero h1 { font-size: 2rem; }
-            .hero-content { padding: 1.5rem; }
+            .hero h1 { font-size: 1.85rem; }
+            .hero-content { padding: 1.5rem 1rem; }
         }
     </style>
 </head>
-<body data-theme="team">
+<body data-theme="team" data-nav="overlay">
     <section class="hero">
         <div class="hero-content">
             <h1 data-i18n="thankyouPage.title">感谢您的提交！</h1>
@@ -44,10 +49,10 @@
         </div>
     </section>
 
-    <script src="js/effects.js?v=20261130c"></script>
-    <script src="js/components.js?v=20261130c"></script>
-    <script src="js/common.js?v=20261130c"></script>
-    <script src="js/i18n.js?v=20261130c"></script>
+    <script src="js/effects.js?v=20261204"></script>
+    <script src="js/components.js?v=20261204"></script>
+    <script src="js/common.js?v=20261204"></script>
+    <script src="js/i18n.js?v=20261204"></script>
     <script>
         (function() {
             'use strict';

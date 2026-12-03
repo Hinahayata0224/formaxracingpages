@@ -27,15 +27,17 @@
     <meta name="twitter:title" content="华南理工大学 Formax 方程式赛车队">
     <meta name="twitter:description" content="华南理工大学 Formax 方程式赛车队官方主页：FSAE 车队，每年自主设计制造电动与无人驾驶方程式赛车。">
     <meta name="twitter:image" content="https://scutracing.top/image/share/home.jpg">
-    <link rel="stylesheet" href="css/fontawesome/all.min.css?v=20261130c">
-    <link rel="stylesheet" href="css/style.css?v=20261130c">
-    <link rel="stylesheet" href="css/effects.css?v=20261130c">
+    <link rel="stylesheet" href="css/fontawesome/all.min.css?v=20261204">
+    <link rel="stylesheet" href="css/style.css?v=20261204">
+    <link rel="stylesheet" href="css/effects.css?v=20261204">
     <style>
         /* ===== Page-specific Styles: index.html ===== */
 
         /* Hero Carousel */
         .carousel {
             height: 100vh;
+            /* dvh：移动端浏览器地址栏收起/展开时不再引起首屏高度跳动 */
+            height: 100dvh;
             position: relative;
             overflow: hidden;
             margin: 0;
@@ -51,6 +53,9 @@
             height: 100%;
             width: 100%;
         }
+        /* 切换方式：整屏平移（translateX 100%）改为「交叉淡入 + 轻微缩放」。
+           原实现下旧图会向右滑出、新图同时从右侧滑入，整屏内容一起横移，
+           文字也在移动中发虚；改为淡入淡出后文字全程稳定，只有背景缓慢推近。 */
         .carousel-slide {
             position: absolute;
             top: 0;
@@ -61,19 +66,13 @@
             align-items: flex-end;
             justify-content: center;
             opacity: 0;
-            transition: opacity 0.8s ease, transform 0.8s ease;
-            transform: translateX(100%);
+            transform: scale(1.04);
+            transition: opacity 0.9s ease, transform 1.6s cubic-bezier(0.22, 0.68, 0.2, 1);
         }
         .carousel-slide.active {
             opacity: 1;
-            transform: translateX(0);
+            transform: scale(1);
             z-index: 1;
-        }
-        .carousel-slide.prev {
-            transform: translateX(-100%);
-        }
-        .carousel-slide.next {
-            transform: translateX(100%);
         }
         .slide-content {
             flex: 0 0 auto;
@@ -152,26 +151,43 @@
                 radial-gradient(46% 58% at 10% 96%, rgba(80, 152, 224, 0.24) 0%, rgba(80, 152, 224, 0) 60%),
                 linear-gradient(180deg, rgba(5, 8, 13, 0.10) 0%, rgba(5, 8, 13, 0.04) 30%, rgba(5, 8, 13, 0.42) 56%, rgba(5, 8, 13, 0.80) 78%, rgba(5, 8, 13, 0.97) 100%);
         }
+        /* 左右切换箭头：原为半透明白色方块（无圆角），改为带毛玻璃的圆形按钮 */
         .carousel-prev,
         .carousel-next {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: var(--accent-color);
-            font-size: 1.5rem;
-            padding: 1rem;
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(10, 18, 32, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 1.05rem;
             cursor: pointer;
             z-index: 10;
-            transition: background 0.3s;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
         }
         .carousel-prev:hover,
         .carousel-next:hover {
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #fff;
+            color: #0b1220;
+            transform: translateY(-50%) scale(1.06);
         }
-        .carousel-prev { left: 20px; }
-        .carousel-next { right: 20px; }
+        .carousel-prev:focus-visible,
+        .carousel-next:focus-visible {
+            outline: 2px solid var(--glow-color);
+            outline-offset: 3px;
+        }
+        .carousel-prev { left: 24px; }
+        .carousel-next { right: 24px; }
         .carousel-indicators {
             position: absolute;
             bottom: 2.6rem;
@@ -355,6 +371,12 @@
             max-width: 500px;
             scroll-snap-align: start;
             scroll-snap-stop: normal;
+            /* 卡片自身改为纵向 flex：让 .car-info 撑满剩余高度，
+               .car-specs 用 margin-top:auto 吸底，保证同行所有卡片的
+               参数图标区与「查看详情」按钮严格落在同一水平线上
+               （此前 EF26 简介 3 行、AF26 简介 2 行，底部会错位一截）。 */
+            display: flex;
+            flex-direction: column;
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 5px 15px var(--card-shadow);
@@ -362,15 +384,17 @@
             cursor: pointer;
             transition: transform 0.3s, box-shadow 0.3s;
         }
-        .car-image { height: 240px; overflow: hidden; }
+        .car-image { height: 240px; overflow: hidden; flex: 0 0 auto; }
         .car-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
         .car-card:hover .car-image img { transform: scale(1.05); }
         .car-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px var(--card-shadow-hover); }
         .car-card-ev:hover { box-shadow: 0 20px 46px -24px rgba(212, 0, 0, 0.55); }
         .car-card-av:hover { box-shadow: 0 20px 46px -24px rgba(27, 138, 61, 0.55); }
-        .car-info { padding: 1.5rem; }
-        .car-info h3 { margin-bottom: 0; color: var(--secondary-color); }
-        .car-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0; }
+        .car-info { flex: 1; display: flex; flex-direction: column; padding: 1.5rem; }
+        /* 全局 * { margin: 0 } 会把 h3 与简介段落的间距清零，两者此前是贴在一起的 */
+        .car-info h3 { margin-bottom: 0.75rem; color: var(--secondary-color); }
+        .car-info p { line-height: 1.75; color: #475467; }
+        .car-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: auto; padding-top: 1.25rem; }
         .spec { text-align: center; padding: 1rem 0.5rem; min-width: 0; }
         .spec i { font-size: 2rem; color: var(--primary-color); margin-bottom: 0; }
         .car-detail-btn { margin-top: 0.5rem; text-align: center; width: 100%; }
@@ -457,17 +481,20 @@
 
         /* Groups */
         .groups { background-color: #fff; padding: 4rem 0; }
-        .group-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        /* 8 个分组：桌面端固定 4 列 × 2 行严整对称。
+           原 auto-fit(minmax(300px,1fr)) 在 1200px 容器下排成 3+3+2，最后一行缺一个角。 */
+        .group-container { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
         .group-card {
             background-color: var(--accent-color);
             border: 1px solid rgba(16, 24, 40, 0.10);
             border-radius: 10px;
-            padding: 2rem;
+            padding: 2rem 1.5rem 1.6rem;
             text-align: center;
             box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 28px -20px rgba(16, 24, 40, 0.35);
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
-        .group-card:hover { transform: translateY(-5px); }
+        .group-card:hover { transform: translateY(-5px); border-color: rgba(26, 63, 110, 0.28); box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 18px 38px -22px rgba(16, 24, 40, 0.45); }
+        .group-card a { display: flex; flex-direction: column; height: 100%; }
         .group-icon {
             width: 70px; height: 70px;
             background-color: var(--primary-color);
@@ -478,9 +505,25 @@
             justify-content: center;
             margin: 0 auto 1.5rem;
             font-size: 1.8rem;
+            transition: background-color 0.25s ease, transform 0.25s ease;
         }
-        .group-card h3 { margin-bottom: 1rem; color: var(--secondary-color); }
-        .group-card p { color: #666; }
+        .group-card:hover .group-icon { background-color: var(--primary-light); transform: scale(1.06); }
+        .group-card h3 { margin-bottom: 0.9rem; color: var(--secondary-color); }
+        .group-card p { color: #667085; font-size: 0.92rem; line-height: 1.75; }
+        /* 每张分组卡都是跳转微信公众号文章的外链，补一个常驻的「→」引导，
+           此前卡片完全看不出可点击。 */
+        .group-card a::after {
+            content: "\f061";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-top: auto;
+            padding-top: 1.15rem;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            opacity: 0.32;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .group-card:hover a::after { opacity: 1; transform: translateX(4px); }
 
         /* Join Us */
 
@@ -566,6 +609,29 @@
         .race-empty b { font-size: 0.98rem; font-weight: 600; letter-spacing: 0.08em; color: #667085; }
         .race-card.av { left: 60px; z-index: 1; }
         .race-card.av .race-body { opacity: 0; transition: opacity 0.35s ease; }
+        /* 后层无人车卡只露出右侧 60px 窄边，且 .race-body 被隐藏成一块白板，
+           访客完全看不出这里还叠着第二辆车（6 个比赛日看上去全是「FSEC · 电车」）。
+           在露出的白板区常驻一枚竖排 FSAC 标识，悬停展开时再让位给完整正文。 */
+        .race-card.av:not(.is-empty)::after {
+            content: 'FSAC';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 60px;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            letter-spacing: 0.2em;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #1b8a3d;
+            background: linear-gradient(180deg, rgba(27, 138, 61, 0.05) 0%, rgba(27, 138, 61, 0.13) 100%);
+            border-left: 1px solid rgba(27, 138, 61, 0.18);
+            transition: opacity 0.3s ease;
+        }
+        .race-card.av:not(.is-empty):hover::after { opacity: 0; }
         .race-card.av:hover { z-index: 3; transform: translate(-6px, -8px); box-shadow: 0 26px 44px -26px rgba(16, 24, 40, 0.65); }
         .race-card.av:hover .race-body { opacity: 1; }
         .race-card.ev:hover { transform: translateY(-2px); }
@@ -1089,20 +1155,25 @@
         }
         /* News */
         .news { background-color: var(--light-gray); padding: 2rem 0; }
-        .news-container { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
+        /* 4 条动态：桌面端 2×2 双列，取代原来 1200px 通栏单列
+           （通栏时标题只占左侧约 30%，右侧 70% 整片空白）。 */
+        .news-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
         .news-item {
             background-color: var(--accent-color);
-            padding: 1rem;
-            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
             box-shadow: 0 3px 10px var(--card-shadow);
             transition: transform 0.3s, box-shadow 0.3s;
             border-left: 4px solid var(--primary-color);
         }
         .news-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px var(--card-shadow-hover); }
-        .news-date { color: #666; font-size: 0.9rem; margin-bottom: 0.5rem; }
-        .news-title { margin-bottom: 0.8rem; }
-        .news-title a { color: var(--secondary-color); text-decoration: none; transition: color 0.3s; }
+        .news-date { color: #667085; font-size: 0.82rem; letter-spacing: 0.04em; margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+        .news-title { margin-bottom: 0; }
+        .news-title a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--secondary-color); text-decoration: none; transition: color 0.3s; }
         .news-title a:hover { color: var(--primary-color); }
+        /* 每条动态都是外链公众号推文，补一个常驻箭头提示「点击将离开本站」 */
+        .news-arrow { flex: none; font-size: 0.85rem; color: var(--primary-color); opacity: 0.3; transform: translateX(-4px); transition: opacity 0.25s ease, transform 0.25s ease; }
+        .news-item:hover .news-arrow { opacity: 1; transform: translateX(0); }
         .news-more { text-align: center; }
 
         /* Sponsors Section */
@@ -1126,33 +1197,114 @@
             height: 2px;
             background-color: var(--primary-color);
         }
-        .sponsors-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem; }
-        .platinum-sponsors .sponsor { max-width: 240px; }
-        .platinum-sponsors .sponsor img { width: 100%; height: auto; filter: grayscale(0%); transition: all 0.3s ease; }
-        .gold-sponsors .sponsor { max-width: 150px; }
-        .gold-sponsors .sponsor img { width: 100%; height: auto; filter: grayscale(0%); transition: all 0.3s ease; }
-        .silver-sponsors .sponsor { max-width: 100px; }
-        .silver-sponsors .sponsor img { width: 100%; height: auto; filter: grayscale(0%); transition: all 0.3s ease; }
-        .sponsor { opacity: 0.8; transition: opacity 0.3s, transform 0.3s; }
-        .sponsor:hover { opacity: 1; transform: scale(1.05); }
+        .sponsors-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 1.25rem; }
+        /* 统一 Logo 底座：竖构图（优信电子 415×269）、超宽构图（one车膜 766×95）、
+           自带深蓝圆角底（DN 388×244）此前全部裸排在白底上，视觉权重与基线都不一致。
+           改为「等高浅灰卡片 + object-fit: contain」，三级赞助商各自形成整齐矩阵：
+             钻石级 9 家 → 5 + 4（原来是 4 + 4 + 1，最后一行只剩一家）
+             黄金级 7 家 → 一行排满
+             白银级 21 家 → 3 行 × 7 家 */
+        .sponsor {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 1.3rem;
+            border-radius: 12px;
+            background: #fbfcfd;
+            border: 1px solid rgba(16, 24, 40, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+        }
+        .sponsor:hover {
+            transform: translateY(-3px);
+            background: #fff;
+            border-color: rgba(26, 63, 110, 0.24);
+            box-shadow: 0 14px 28px -20px rgba(16, 24, 40, 0.55);
+        }
+        .sponsor a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+        .sponsor img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: grayscale(0%);
+            transition: transform 0.3s ease;
+        }
+        .sponsor:hover img { transform: scale(1.05); }
+        .platinum-sponsors .sponsor { width: 220px; height: 100px; }
+        .gold-sponsors .sponsor { width: 150px; height: 78px; }
+        .silver-sponsors .sponsor { width: 140px; height: 72px; }
         .sponsor-cta { text-align: center; margin-top: 3rem; padding-top: 2rem; }
 
         /* Contact */
         .contact { background-color: var(--light-gray); }
+        /* 基地地址卡（通栏）+ 下方两张联系人卡（双列）构成 1 + 2 网格。
+           原实现里「地址」只是一个裸露的定位图标 + 两行字，孤零零浮在浅灰底上，
+           右侧大片空白，也没有任何引导访客去留言 / 谈合作的入口。 */
+        .contact-base {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem 2rem;
+            background: #fff;
+            border: 1px solid rgba(16, 24, 40, 0.10);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            box-shadow: 0 14px 30px -26px rgba(16, 24, 40, 0.5);
+        }
+        .contact-base-info { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; }
+        .contact-base-info > i { font-size: 1.4rem; color: var(--primary-color); margin-top: 0.15rem; flex: none; }
+        .contact-base-info h4 { margin-bottom: 0.35rem; color: var(--secondary-color); font-size: 1rem; }
+        .contact-base-info p { color: #344054; line-height: 1.7; }
+        .contact-base-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; flex: none; }
+        /* 次要按钮：描边样式，与主按钮形成主次对比 */
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--primary-color);
+            box-shadow: inset 0 0 0 1.5px rgba(26, 63, 110, 0.3);
+        }
+        .btn-ghost:hover {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            box-shadow: inset 0 0 0 1.5px var(--primary-color), 0 10px 24px -12px rgba(16, 24, 40, 0.5);
+        }
+        @media (max-width: 768px) {
+            .contact-base { flex-direction: column; align-items: stretch; padding: 1.35rem 1.25rem; }
+            .contact-base-actions { flex-direction: column; }
+            .contact-base-actions .btn { width: 100%; text-align: center; }
+        }
 
         /* EV & AV car card VI colors */
         .car-card-ev { border-left: 4px solid #d40000; }
         .car-card-ev .spec i { color: #d40000; }
         .car-card-ev .btn { background-color: #d40000; }
-        .car-card-ev .btn:hover { background-color: #fff; color: #ffd700; }
+        /* 悬停改为同色系加深实底 + 主题色弥散光晕。
+           原实现是「白底 + 亮黄字（#ffd700，对比度约 1.4:1）」，按钮在白色卡片上
+           会整个消失、连轮廓都看不见。 */
+        .car-card-ev .btn:hover {
+            background-color: #b30000;
+            color: #fff;
+            box-shadow: 0 14px 28px -14px rgba(212, 0, 0, 0.95);
+        }
         .car-card-av { border-left: 4px solid #1b8a3d; }
         .car-card-av .spec i { color: #1b8a3d; }
         .car-card-av .btn { background-color: #1b8a3d; }
-        .car-card-av .btn:hover { background-color: #fff; color: #00b0ff; }
+        .car-card-av .btn:hover {
+            background-color: #146c2e;
+            color: #fff;
+            box-shadow: 0 14px 28px -14px rgba(27, 138, 61, 0.95);
+        }
 
         /* Responsive */
         @media (max-width: 1200px) {
             .race-grid { grid-template-columns: repeat(2, 340px); justify-content: start; }
+            /* 4 列分组在 900~1200px 下每张卡不足 200px，降到 3 列 */
+            .group-container { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+        }
+        @media (max-width: 900px) {
+            .group-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
         }
 
         @media (max-width: 768px) {
@@ -1164,9 +1316,15 @@
             .race-card { position: relative; width: auto; height: auto; left: auto; }
             .race-card.av { left: auto; }
             .race-card.av .race-body { opacity: 1; }
+            .race-card.av:not(.is-empty)::after { display: none; }
             .race-card .race-cover { height: 150px; }
             .race-card.av:hover, .race-card.ev:hover { transform: none; }
             .explore-grid { grid-template-columns: 1fr; gap: 16px; }
+            .group-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+            .group-card { padding: 1.5rem 1.1rem 1.35rem; }
+            .group-icon { width: 56px; height: 56px; font-size: 1.4rem; margin-bottom: 1.1rem; }
+            .group-card h3 { font-size: 1.05rem; margin-bottom: 0.65rem; }
+            .group-card p { font-size: 0.86rem; line-height: 1.7; }
             .explore-card { height: 300px; border-radius: 12px; }
             .explore-body { padding: 22px 22px 24px; }
             .explore-go { width: 38px; height: 38px; right: 18px; bottom: 22px; font-size: 0.85rem; }
@@ -1198,11 +1356,13 @@
             .car-nav-progress, .car-nav-arrows { display: none; }
             .car-nav-years { width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 2px; }
             .car-year { padding: 0.42rem 1rem; font-size: 0.82rem; }
+            .news-container { grid-template-columns: 1fr; gap: 1rem; }
             .news-item { padding: 1.2rem; }
-            .platinum-sponsors .sponsor { max-width: 200px; }
-            .gold-sponsors .sponsor { max-width: 150px; }
-            .silver-sponsors .sponsor { max-width: 100px; }
-            .sponsors-container { gap: 1.5rem; }
+            .platinum-sponsors .sponsor { width: 150px; height: 76px; }
+            .gold-sponsors .sponsor { width: 128px; height: 68px; }
+            .silver-sponsors .sponsor { width: 112px; height: 60px; }
+            .sponsors-container { gap: 0.85rem; }
+            .sponsor { padding: 0.6rem 0.85rem; }
         }
 
         /* ===== 开屏加载动画 ===== */
@@ -1291,8 +1451,8 @@
                     <div class="slide-image" data-parallax="0.2" style="background-image: url('image/hero/hero-slide-3.webp')"></div>
                 </div>
             </div>
-            <button class="carousel-prev"><i class="fas fa-chevron-left"></i></button>
-            <button class="carousel-next"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="carousel-prev" aria-label="上一张"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="carousel-next" aria-label="下一张"><i class="fas fa-chevron-right"></i></button>
             <div class="carousel-indicators">
                 <span class="indicator active" data-slide="0"></span>
                 <span class="indicator" data-slide="1"></span>
@@ -1538,7 +1698,7 @@
                 </div>
                 <div class="group-card">
                     <a data-group="qc" href="https://mp.weixin.qq.com/s/ad1gegI4mhkjN46lq-_CAQ" target="_blank">
-                        <div class="group-icon"><i class="fas fa-cogs"></i></div>
+                        <div class="group-icon"><i class="fas fa-clipboard-check"></i></div>
                         <h3 data-i18n="index.groups.cards.6.name">质管部</h3>
                         <p data-i18n="index.groups.cards.6.desc">负责车间安全管理与质量监控。</p>
                     </a>
@@ -1590,7 +1750,7 @@
             </div>
             <div class="news-more">
                 <button class="btn wechat-btn" id="showWechatQr">
-                    <span data-i18n="index.news.viewMore">查看更多</span> <i class="fas fa-chevron-down"></i>
+                    <i class="fas fa-qrcode"></i> <span data-i18n="index.news.viewMore">查看更多</span>
                 </button>
                 <div class="wechat-qr-modal" id="wechatQrModal">
                     <div class="qr-modal-content">
@@ -1622,11 +1782,17 @@
     <section id="contact" class="contact">
         <div class="container">
             <div class="section-title"><h2 data-i18n="index.contact.title">联系我们</h2></div>
-            <div class="info-item" data-reveal>
-                <i class="fas fa-map-marker-alt"></i>
-                <div>
-                    <h4 data-i18n="index.contact.address">地址</h4>
-                    <p data-i18n="index.contact.addressValue">广东省广州市天河区华南理工大学（五山校区）汽车科技大楼1楼</p>
+            <div class="contact-base" data-reveal>
+                <div class="contact-base-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4 data-i18n="index.contact.address">地址</h4>
+                        <p data-i18n="index.contact.addressValue">广东省广州市天河区华南理工大学（五山校区）汽车科技大楼1楼</p>
+                    </div>
+                </div>
+                <div class="contact-base-actions">
+                    <a href="contactus.html" class="btn" data-i18n="nav.contact">联系我们</a>
+                    <a href="sponsor.html" class="btn btn-ghost" data-i18n="index.sponsors.cta">成为合作伙伴</a>
                 </div>
             </div>
             <div class="contact-people" data-reveal-stagger>
@@ -1656,15 +1822,15 @@
         </div>
     </section>
 
-    <script src="js/effects.js?v=20261130c"></script>
-    <script src="js/components.js?v=20261130c"></script>
-    <script src="js/common.js?v=20261130c"></script>
-    <script src="js/i18n.js?v=20261130c"></script>
-    <script src="js/race.js?v=20261130c"></script>
-    <script src="js/videos.js?v=20261130c"></script>
-    <script src="js/news.js?v=20261130c"></script>
-<script src="js/sponsors.js?v=20261130c"></script>
-    <script src="js/groups.js?v=20261130c"></script>
+    <script src="js/effects.js?v=20261204"></script>
+    <script src="js/components.js?v=20261204"></script>
+    <script src="js/common.js?v=20261204"></script>
+    <script src="js/i18n.js?v=20261204"></script>
+    <script src="js/race.js?v=20261204"></script>
+    <script src="js/videos.js?v=20261204"></script>
+    <script src="js/news.js?v=20261204"></script>
+<script src="js/sponsors.js?v=20261204"></script>
+    <script src="js/groups.js?v=20261204"></script>
     <script>
         (function() {
             'use strict';

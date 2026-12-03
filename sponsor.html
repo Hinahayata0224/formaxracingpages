@@ -19,9 +19,9 @@
     <meta name="twitter:title" content="成为合作伙伴 | Formax 方程式赛车队">
     <meta name="twitter:description" content="Formax 方程式赛车队赞助方案：从钻石级到天使级的多层次合作机会。">
     <meta name="twitter:image" content="https://scutracing.top/image/share/sponsor.jpg">
-    <link rel="stylesheet" href="css/fontawesome/all.min.css?v=20261130c">
-    <link rel="stylesheet" href="css/style.css?v=20261130c">
-    <link rel="stylesheet" href="css/effects.css?v=20261130c">
+    <link rel="stylesheet" href="css/fontawesome/all.min.css?v=20261204">
+    <link rel="stylesheet" href="css/style.css?v=20261204">
+    <link rel="stylesheet" href="css/effects.css?v=20261204">
     <style>
         /* ===== Page-specific Styles: sponsor.html ===== */
         .hero {
@@ -39,26 +39,58 @@
         .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 1rem; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55); }
         .hero .hero-content p { color: rgba(255, 255, 255, 0.82); font-size: 1.05rem; letter-spacing: 0.03em; }
 
-        .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        /* 权益卡片：原实现桌面端正文 opacity: 0，只有 hover 才滑出，
+           未悬停时 6 张 250px 高的白卡中央只孤零零写着四个黑字，既空旷又让人不知道里面有内容。
+           现改为「图标 + 序号 + 标题 + 正文」常驻显示，悬停只做上浮与图标点亮。 */
+        .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; counter-reset: benefit; }
         .benefit-card {
             background-color: var(--accent-color);
-            border-radius: 10px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 5px 15px var(--card-shadow);
-            transition: all 0.3s;
-            height: 250px;
+            border: 1px solid rgba(16, 24, 40, 0.09);
+            border-radius: 14px;
+            padding: 2rem 1.75rem 2.1rem;
+            text-align: left;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 14px 30px -22px rgba(16, 24, 40, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             position: relative;
             overflow: hidden;
         }
-        .benefit-card h2 { margin-bottom: 1rem; color: var(--secondary-color); transition: all 0.3s; }
-        .benefit-card p { color: #666; opacity: 0; transform: translateY(20px); transition: all 0.3s; position: absolute; top: 50%; left: 0; right: 0; padding: 0 1.5rem; }
-        .benefit-card:hover { transform: translateY(-10px); }
-        .benefit-card:hover h2 { transform: translateY(-40px); }
-        .benefit-card:hover p { opacity: 1; transform: translateY(-50%); }
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(26, 63, 110, 0.28);
+            box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 22px 42px -24px rgba(16, 24, 40, 0.5);
+        }
+        /* 序号角标：01 ~ 06 */
+        .benefit-card::before {
+            counter-increment: benefit;
+            content: counter(benefit, decimal-leading-zero);
+            position: absolute;
+            top: 1.5rem;
+            right: 1.6rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--primary-color);
+            opacity: 0.32;
+            font-variant-numeric: tabular-nums;
+        }
+        .benefit-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(26, 63, 110, 0.08);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 1.35rem;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .benefit-card:hover .benefit-icon { background: var(--primary-color); color: #fff; transform: scale(1.06); }
+        .benefit-card h2 { margin-bottom: 0.85rem; color: var(--secondary-color); font-size: 1.25rem; }
+        .benefit-card p { color: #667085; line-height: 1.8; font-size: 0.95rem; }
 
         .social-platforms { background-color: var(--light-gray); }
         .platforms-container { display: flex; justify-content: center; gap: 5rem; flex-wrap: wrap; }
@@ -67,66 +99,104 @@
         .platform-icon img { width: 100%; height: auto; transition: all 0.3s; }
         .platform:hover .platform-icon img { transform: scale(1.1); }
 
-        .sponsorship-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+        /* 合作伙伴级别：原实现只有顶部 4px 细线 + 中间三个字，
+           且「冠名合作」与「钻石级」共用 #b9f2ff（浅冰蓝，在白卡与浅灰底上几乎看不见）。
+           现补上等级徽章与序号，并把各级主色换成在白底上可辨的饱和色。 */
+        .sponsorship-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; counter-reset: level; }
         .level-card {
             background-color: var(--accent-color);
-            border-radius: 10px;
-            padding: 2rem;
+            border: 1px solid rgba(16, 24, 40, 0.09);
+            border-radius: 14px;
+            padding: 1.6rem 1.25rem 1.7rem;
             text-align: center;
-            box-shadow: 0 5px 15px var(--card-shadow);
-            flex: 1;
-            min-width: 160px;
-            max-width: 280px;
-            transition: all 0.3s;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 14px 30px -22px rgba(16, 24, 40, 0.4);
+            flex: 1 1 160px;
+            max-width: 200px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
         }
-        .level-card:hover { transform: translateY(-10px); }
-        .level-diamond { border-top: 4px solid #b9f2ff; }
-        .level-gold { border-top: 4px solid #ffd700; }
-        .level-silver { border-top: 4px solid #c0c0c0; }
-        .level-angel { border-top: 4px solid #ff69b4; }
-        .level-friendship { border-top: 4px solid #90ee90; }
+        .level-card::before {
+            counter-increment: level;
+            content: counter(level, decimal-leading-zero);
+            position: absolute;
+            top: 0.85rem;
+            right: 1rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #98a2b3;
+            font-variant-numeric: tabular-nums;
+        }
+        .level-card:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 22px 42px -24px rgba(16, 24, 40, 0.5); }
+        .level-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            background: var(--level-tint, rgba(26, 63, 110, 0.08));
+            color: var(--level-color, var(--primary-color));
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .level-card:hover .level-badge { background: var(--level-color, var(--primary-color)); color: #fff; transform: scale(1.08); }
+        .level-card h3 { margin: 0; font-size: 1.05rem; color: var(--secondary-color); }
+        /* 各级主色：全部换成在白底上可辨的饱和色（原来 #b9f2ff / #c0c0c0 / #90ee90 过浅） */
+        .level-title { border-top: 4px solid #111827; --level-color: #111827; --level-tint: rgba(17, 24, 39, 0.08); }
+        .level-diamond { border-top: 4px solid #0ea5e9; --level-color: #0ea5e9; --level-tint: rgba(14, 165, 233, 0.10); }
+        .level-gold { border-top: 4px solid #eab308; --level-color: #b45309; --level-tint: rgba(234, 179, 8, 0.14); }
+        .level-silver { border-top: 4px solid #94a3b8; --level-color: #475569; --level-tint: rgba(148, 163, 184, 0.16); }
+        .level-angel { border-top: 4px solid #ec4899; --level-color: #db2777; --level-tint: rgba(236, 72, 153, 0.10); }
+        .level-friendship { border-top: 4px solid #22c55e; --level-color: #15803d; --level-tint: rgba(34, 197, 94, 0.12); }
 
         .download-section { text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #eee; }
+
+        /* 表单卡片化：与 contactus.html 的表单卡保持一致的视觉层次
+           （原先这里的表单是裸排在浅灰底上，与另一个联系页的白色卡片表单风格不统一） */
+        .contact-form-col {
+            background: #fff;
+            border: 1px solid rgba(16, 24, 40, 0.08);
+            border-radius: 16px;
+            padding: 2.25rem 2.25rem 2rem;
+            box-shadow: 0 30px 60px -46px rgba(16, 24, 40, 0.75);
+        }
+        .contact-form-col .btn { width: 100%; margin-top: 0.25rem; }
+        .contact-form-col .btn:disabled { opacity: 0.75; cursor: progress; transform: none; }
+        @media (max-width: 768px) {
+            .contact-form-col { padding: 1.5rem 1.25rem 1.35rem; border-radius: 12px; }
+        }
 
         .image-container { margin-top: 3rem; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px var(--card-shadow); }
         .image-container img { width: 100%; height: auto; display: block; transition: transform 0.5s; }
         .image-container:hover img { transform: scale(1.05); }
 
         @media (max-width: 768px) {
-            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
             .hero h1 { font-size: 2.5rem; }
-        }
-        /* 移动端 / 无悬停设备：权益卡片标题与正文常驻显示，不再依赖 :hover */
-        @media (max-width: 768px), (hover: none) {
-            .benefit-card {
-                height: auto;
-                min-height: 180px;
-                padding: 1.75rem 1.5rem;
-            }
-            .benefit-card h2 {
-                transform: none;
-                margin-bottom: 0.75rem;
-                color: var(--secondary-color);
-            }
-            .benefit-card p {
-                position: static;
-                padding: 0;
-                opacity: 1;
-                transform: none;
-            }
-            .benefit-card:hover { transform: none; }
-            .benefit-card:hover h2 { transform: none; }
-            .benefit-card:hover p { opacity: 1; transform: none; }
+            .benefit-card { padding: 1.5rem 1.25rem 1.6rem; }
+            .benefit-icon { width: 44px; height: 44px; font-size: 1.15rem; margin-bottom: 1.1rem; }
+            .benefit-card h2 { font-size: 1.12rem; }
+            .level-card { flex: 1 1 calc(33.333% - 0.85rem); max-width: none; }
         }
         @media (max-width: 576px) {
             .benefits-grid { grid-template-columns: 1fr; }
             .platforms-container { flex-direction: column; align-items: center; }
-            .sponsorship-levels { flex-direction: column; align-items: center; }
-            .level-card { width: 100%; }
+            .level-card { flex: 1 1 calc(50% - 0.65rem); }
         }
     </style>
 </head>
 <body data-theme="team" data-nav="overlay">
+    <a href="/" class="floating-back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="common.back">返回主页</span>
+    </a>
+
     <!-- Hero -->
     <section class="hero">
         <div class="hero-content">
@@ -141,26 +211,32 @@
             <div class="section-title"><h2 data-i18n="sponsorPage.benefits.title">为什么成为我们的合作伙伴？</h2></div>
             <div class="benefits-grid" data-reveal-stagger>
                 <div class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-bullhorn"></i></span>
                     <h2 data-i18n="sponsorPage.benefits.cards.0.title">品牌曝光</h2>
                     <p data-i18n="sponsorPage.benefits.cards.0.desc">通过赛事、媒体报道和校园活动，让您的品牌获得广泛曝光。</p>
                 </div>
                 <div class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-user-graduate"></i></span>
                     <h2 data-i18n="sponsorPage.benefits.cards.1.title">人才培养</h2>
                     <p data-i18n="sponsorPage.benefits.cards.1.desc">直接接触顶尖工程人才，为您的事业培养未来领袖和创新者。</p>
                 </div>
                 <div class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-hand-holding-heart"></i></span>
                     <h2 data-i18n="sponsorPage.benefits.cards.2.title">社会责任</h2>
                     <p data-i18n="sponsorPage.benefits.cards.2.desc">展示您对教育和技术创新的支持，提升您的社会形象。</p>
                 </div>
                 <div class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-handshake"></i></span>
                     <h2 data-i18n="sponsorPage.benefits.cards.3.title">技术合作</h2>
                     <p data-i18n="sponsorPage.benefits.cards.3.desc">与我们的技术团队合作，共同开发创新解决方案，测试新产品和技术。</p>
                 </div>
                 <div class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-network-wired"></i></span>
                     <h2 data-i18n="sponsorPage.benefits.cards.4.title">网络拓展</h2>
                     <p data-i18n="sponsorPage.benefits.cards.4.desc">加入我们的合作网络，与其他行业领导者建立有价值的联系。</p>
                 </div>
                 <div class="benefit-card">
+                    <span class="benefit-icon"><i class="fas fa-share-nodes"></i></span>
                     <h2 data-i18n="sponsorPage.benefits.cards.5.title">宣传机会</h2>
                     <p data-i18n="sponsorPage.benefits.cards.5.desc">利用我们的社媒平台进行宣传，接触对技术和创新感兴趣的高校人群。</p>
                 </div>
@@ -203,12 +279,12 @@
         <div class="container">
             <div class="section-title"><h2 data-i18n="sponsorPage.levels.title">合作伙伴级别</h2></div>
             <div class="sponsorship-levels" data-reveal-stagger>
-                <div class="level-card level-diamond"><h3 data-i18n="sponsorPage.levels.titleSponsor">冠名合作</h3></div>
-                <div class="level-card level-diamond"><h3 data-i18n="sponsorPage.levels.diamond">钻石级</h3></div>
-                <div class="level-card level-gold"><h3 data-i18n="sponsorPage.levels.gold">黄金级</h3></div>
-                <div class="level-card level-silver"><h3 data-i18n="sponsorPage.levels.silver">白银级</h3></div>
-                <div class="level-card level-angel"><h3 data-i18n="sponsorPage.levels.angel">天使级</h3></div>
-                <div class="level-card level-friendship"><h3 data-i18n="sponsorPage.levels.friendship">友情合作</h3></div>
+                <div class="level-card level-title"><span class="level-badge"><i class="fas fa-crown"></i></span><h3 data-i18n="sponsorPage.levels.titleSponsor">冠名合作</h3></div>
+                <div class="level-card level-diamond"><span class="level-badge"><i class="fas fa-gem"></i></span><h3 data-i18n="sponsorPage.levels.diamond">钻石级</h3></div>
+                <div class="level-card level-gold"><span class="level-badge"><i class="fas fa-medal"></i></span><h3 data-i18n="sponsorPage.levels.gold">黄金级</h3></div>
+                <div class="level-card level-silver"><span class="level-badge"><i class="fas fa-award"></i></span><h3 data-i18n="sponsorPage.levels.silver">白银级</h3></div>
+                <div class="level-card level-angel"><span class="level-badge"><i class="fas fa-heart"></i></span><h3 data-i18n="sponsorPage.levels.angel">天使级</h3></div>
+                <div class="level-card level-friendship"><span class="level-badge"><i class="fas fa-handshake"></i></span><h3 data-i18n="sponsorPage.levels.friendship">友情合作</h3></div>
             </div>
             <div class="download-section">
                 <a href="docs/sponsor/detail.pdf" target="_blank" class="btn" data-i18n="common.downloadPDF">下载详情文件</a>
@@ -299,10 +375,10 @@
         </div>
     </section>
 
-    <script src="js/effects.js?v=20261130c"></script>
-    <script src="js/components.js?v=20261130c"></script>
-    <script src="js/common.js?v=20261130c"></script>
-    <script src="js/i18n.js?v=20261130c"></script>
+    <script src="js/effects.js?v=20261204"></script>
+    <script src="js/components.js?v=20261204"></script>
+    <script src="js/common.js?v=20261204"></script>
+    <script src="js/i18n.js?v=20261204"></script>
     <script>
         (function() {
             'use strict';
