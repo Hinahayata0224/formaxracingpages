@@ -36,5 +36,5 @@ window.FORMAX_ANALYTICS = {
     umamiWebsiteId: 'cf17b2a6-8868-4b3d-857c-7af814ca1a45',
 
     // 百度统计
-    baiduSiteId: ''
+    baiduSiteId: '68f7d3c4c19ef5b5c7ec09937e6a6094'
 };

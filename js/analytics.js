@@ -42,10 +42,13 @@
         });
     }
 
-    /* ---------- 百度统计 ---------- */
+    /* ---------- 百度统计 ----------
+       URL 形式严格照搬百度官方生成的片段：`hm.js?<32位ID>`（不带 si= 参数）。
+       官方新片段与早期的 `hm.js?si=<ID>` 都能被服务端解析，但既然控制台
+       给的是不带 si= 的形式，就以它为准，避免任何格式差异带来的不确定性。 */
     if (cfg.baiduSiteId) {
         /* hm.js 要求先有 _hmt 队列，脚本加载后会消费它 */
         window._hmt = window._hmt || [];
-        inject('https://hm.baidu.com/hm.js?si=' + encodeURIComponent(cfg.baiduSiteId));
+        inject('https://hm.baidu.com/hm.js?' + encodeURIComponent(cfg.baiduSiteId));
     }
 })();
