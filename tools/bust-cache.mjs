@@ -31,6 +31,8 @@ for (const f of files) {
 
   after = after.replace(/(href="css\/[^"?]+\.css)(?:\?v=[^"]*)?(")/g, (m, p1, p2) => `${p1}?v=${version}${p2}`);
   after = after.replace(/(src="js\/[^"?]+\.js)(?:\?v=[^"]*)?(")/g, (m, p1, p2) => `${p1}?v=${version}${p2}`);
+  /* 根目录的 analytics.config.js 也要带版本号，否则改了统计 ID 后浏览器仍用旧缓存 */
+  after = after.replace(/(src="analytics\.config\.js)(?:\?v=[^"]*)?(")/g, (m, p1, p2) => `${p1}?v=${version}${p2}`);
 
   const changed = (before.match(/\?v=/g) || []).length;
   const now = (after.match(/\?v=/g) || []).length;
@@ -55,7 +57,7 @@ if (checkOnly) {
 const bare = [];
 for (const f of files) {
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  for (const m of t.matchAll(/(?:href|src)="((?:css|js)\/[^"?]+\.(?:css|js))"/g)) {
+  for (const m of t.matchAll(/(?:href|src)="((?:css|js)\/[^"?]+\.(?:css|js)|analytics\.config\.js)"/g)) {
     bare.push(`${f} -> ${m[1]}`);
   }
 }

@@ -1,67 +1,133 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
-<url>
-  <loc>https://scutracing.top/</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/EF26_detail.html</loc>
-  <lastmod>2026-11-24T00:00:00+00:00</lastmod>
-  <priority>0.90</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/AF26_detail.html</loc>
-  <lastmod>2026-11-24T00:00:00+00:00</lastmod>
-  <priority>0.90</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/EF25_detail.html</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/AF25_detail.html</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/EF24_detail.html</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/AF24_detail.html</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/team.html</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/sponsor.html</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/contactus.html</loc>
-  <lastmod>2026-11-30T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://scutracing.top/docs/sponsor/detail.pdf</loc>
-  <lastmod>2026-02-10T10:28:51+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-
-
+<!-- 由 tools/gen-sitemap.mjs 自动生成，请勿手工编辑。
+     重新生成：node tools/gen-sitemap.mjs -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://scutracing.top/</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.00</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/home.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/hero/hero-slide-1.webp</image:loc>
+      <image:title>Formax 方程式赛车队</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/logo/logo.png</image:loc>
+      <image:title>Formax Racing Logo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/AF24_detail.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/af24.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/vehicle/AF24_detail.png</image:loc>
+      <image:title>AF24</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/AF25_detail.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/af25.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/vehicle/AF25_detail.png</image:loc>
+      <image:title>AF25</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/AF26_detail.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/af26.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/vehicle/AF26_detail.webp</image:loc>
+      <image:title>AF26</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/EF24_detail.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/ef24.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/vehicle/EF24_detail.png</image:loc>
+      <image:title>EF24</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/EF25_detail.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/ef25.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/vehicle/EF25_detail.png</image:loc>
+      <image:title>EF25</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/EF26_detail.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/ef26.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://scutracing.top/image/vehicle/EF26_detail.webp</image:loc>
+      <image:title>EF26</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/sponsor.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/sponsor.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/team.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/team.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/contactus.html</loc>
+    <lastmod>2026-12-04T00:47:55+08:00</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.70</priority>
+    <image:image>
+      <image:loc>https://scutracing.top/image/share/contact.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://scutracing.top/docs/sponsor/detail.pdf</loc>
+    <lastmod>2025-08-27T16:55:24+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.64</priority></url>
 </urlset>

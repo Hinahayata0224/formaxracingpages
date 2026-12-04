@@ -1,10 +1,11 @@
 User-agent: *
 Allow: /
 
-# 对Googlebot的单独规则
-User-agent: Googlebot
-# 抓取延迟
-Crawl-delay: 1
-
-# 站点地图
+# 站点地图（由 tools/gen-sitemap.mjs 自动生成）
 Sitemap: https://scutracing.top/sitemap.xml
+
+# 说明：原先这里对 Googlebot 单独设了 `Crawl-delay: 1`，
+# 但 Google 官方已明确表示忽略 Crawl-delay 指令（它按自身抓取预算调度），
+# 该规则对 Google 无效、对其他爬虫也不生效，故移除。
+# 百度爬虫对 GitHub Pages 的抓取效率偏低，建议在百度搜索资源平台
+# 主动推送 sitemap.xml 以补充收录。

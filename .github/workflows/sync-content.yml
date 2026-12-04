@@ -51,11 +51,21 @@ jobs:
         continue-on-error: true
         run: node tools/sync-videos.mjs
 
+      # 结构化数据与 sitemap 必须在内容同步之后生成：
+      # gen-structured-data.mjs 从详情页 HTML 里读规格数值与奖项，
+      # gen-sitemap.mjs 用 git log 取 lastmod，两者都依赖上面刚写入的内容。
+      - name: Generate structured data (JSON-LD)
+        run: node tools/gen-structured-data.mjs
+
+      - name: Generate sitemap
+        run: node tools/gen-sitemap.mjs
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data image/race image/videos
+          # sitemap.xml 与详情页 HTML 会被生成器改写，必须一起纳入提交
+          git add data image/race image/videos sitemap.xml *.html
           if git diff --cached --quiet; then
             echo "没有变化，跳过提交"
             exit 0
