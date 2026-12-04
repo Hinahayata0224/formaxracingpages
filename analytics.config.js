@@ -33,7 +33,7 @@
 window.FORMAX_ANALYTICS = {
     // Umami
     umamiScriptUrl: 'https://cloud.umami.is/script.js',
-    umamiWebsiteId: '',
+    umamiWebsiteId: 'cf17b2a6-8868-4b3d-857c-7af814ca1a45',
 
     // 百度统计
     baiduSiteId: ''
