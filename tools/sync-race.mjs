@@ -42,7 +42,13 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/6
 const WEBP_WIDTH = 560;
 const WEBP_QUALITY = 82;
 
-/** 常见赛场动态短语 → 英文，仅用于「没有历史 title_en 可用」时自动拼标题；对不上就留空 */
+/** 常见赛场动态短语 → 英文，仅用于「没有历史 title_en 可用」时自动拼标题；对不上就留空
+ *
+ *  动态赛项一律用 FSAE 官方规则里的英文赛项名，不要用字面直译：
+ *    八字绕环 → Skidpad        高速避障 → Autocross      高速循迹 → Trackdrive
+ *    直线加速 → Acceleration   耐久/耐久测试 → Endurance
+ *    操控性测试（电车与无人车同名）→ Autocross
+ *  （无人车的「有人操纵性测试」在规则里就是 manned autocross，同样译 Autocross） */
 const PHRASE_EN = {
   '赛场・启幕': 'Opening Day at the Circuit',
   '赛场·启幕': 'Opening Day at the Circuit',
@@ -63,20 +69,21 @@ const PHRASE_EN = {
   答辩决赛: 'Design Final Presentation',
   答辩: 'Design Presentation',
   制动测试: 'Brake Test',
-  八字绕环: 'Figure-Eight',
-  无人八字: 'Driverless Figure-Eight',
+  八字绕环: 'Skidpad',
+  无人八字: 'Driverless Skidpad',
   直线加速: 'Acceleration',
-  高速避障: 'High-Speed Avoidance',
-  高避: 'High-Speed Avoidance',
-  高速循迹: 'High-Speed Tracking',
+  高速避障: 'Autocross',
+  高避: 'Autocross',
+  高速循迹: 'Trackdrive',
   高速跑动: 'High-Speed Running',
   跑动: 'Track Running',
   耐久: 'Endurance',
+  耐久测试: 'Endurance',
   颁奖典礼: 'Awards Ceremony',
   颁奖: 'Awards Ceremony',
-  操控性测试: 'Handling Test',
-  有人操纵性测试: 'Manned Handling Test',
-  操纵性测试: 'Handling Test',
+  操控性测试: 'Autocross',
+  有人操纵性测试: 'Autocross',
+  操纵性测试: 'Autocross',
   侧倾测试: 'Tilt Test',
   淋雨检: 'Rain Test',
   无人检: 'Driverless Inspection',
