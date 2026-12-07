@@ -5,7 +5,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://scutracing.top/</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
     <image:image>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/AF24_detail.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/AF25_detail.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/AF26_detail.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -61,7 +61,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/EF24_detail.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/EF25_detail.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/EF26_detail.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -100,7 +100,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/sponsor.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -109,7 +109,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/team.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/contactus.html</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.70</priority>
     <image:image>
@@ -127,7 +127,7 @@
   </url>
   <url>
     <loc>https://scutracing.top/docs/sponsor/detail.pdf</loc>
-    <lastmod>2026-12-05T08:53:59Z</lastmod>
+    <lastmod>2026-12-06T08:40:01Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.64</priority></url>
 </urlset>
